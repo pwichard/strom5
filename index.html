@@ -757,7 +757,7 @@ function nSolved(p){return Object.values((p&&p.st)||{}).filter(x=>x&&x.solved).l
 function syncSoon(){if(!API||!S||!S.prog||!S.prog.who||!localStorage.getItem(PINK))return;clearTimeout(SYNCT);SYNCT=setTimeout(sendNow,2500)}
 function sendNow(){SYNCT=null;const w=S.prog.who,pin=localStorage.getItem(PINK);if(!API||!w||!pin)return;try{
  if(!S.prog.t0)S.prog.t0=Date.now();
- const ids=ST.filter(x=>SP(x.id).solved).map(x=>String(ST.indexOf(x)+1)).concat(Object.keys(S.prog.gates||{}).filter(k=>S.prog.gates[k]).map(k=>'G'+k.slice(1)),S.prog.test?['Test']:[]);
+ const ids=ST.filter(x=>SP(x.id).solved).map(x=>'S'+(ST.indexOf(x)+1)).concat(Object.keys(S.prog.gates||{}).filter(k=>S.prog.gates[k]).map(k=>'G'+k.slice(1)),S.prog.test?['Test']:[]);
  const d={spiel:spielOf(w.k),a:'save',nr:w.g+1,pin,code:S.prog.test?String(S.prog.test.n*100+S.prog.test.of):'',punkte:allPts(),geloest:ids.join(' '),anzahl:ids.length,min:Math.round((Date.now()-S.prog.t0)/60000),stand:JSON.stringify(S.prog)};
  const sig=JSON.stringify(d).replace(/"min":\d+/,'');if(sig===LASTSIG)return;LASTSIG=sig;const body=JSON.stringify(d);
  if(!(navigator.sendBeacon&&navigator.sendBeacon(API,body)))fetch(API,{method:'POST',mode:'no-cors',body,keepalive:true}).catch(()=>{LASTSIG=''})}catch(e){LASTSIG=''}}
