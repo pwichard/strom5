@@ -751,7 +751,7 @@ const $=id=>document.getElementById(id);
 /* ---------- Online (nur wenn API gesetzt): Spielstand in der Google-Tabelle ---------- */
 const PINK=KEY+'-pin';let SYNCT=null,LASTSIG='',WHOPIN='';
 const NOCON='Keine Verbindung. Bitte prüft das WLAN und versucht es noch einmal.';
-const api=d=>fetch(API,{method:'POST',body:JSON.stringify(d)}).then(r=>r.json());
+const api=d=>{const c=window.AbortController?new AbortController():null;const tm=setTimeout(()=>c&&c.abort(),25000);return fetch(API,{method:'POST',body:JSON.stringify(d),signal:c?c.signal:undefined}).then(r=>r.json()).finally(()=>clearTimeout(tm))};
 const spielOf=k=>'strom'+(k+1);
 function nSolved(p){return Object.values((p&&p.st)||{}).filter(x=>x&&x.solved).length}
 function syncSoon(){if(!API||!S||!S.prog||!S.prog.who||!localStorage.getItem(PINK))return;clearTimeout(SYNCT);SYNCT=setTimeout(sendNow,2500)}
