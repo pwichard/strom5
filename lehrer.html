@@ -98,7 +98,7 @@ const fmtM=m=>{m=+m||0;return m<60?m+' Min.':Math.floor(m/60)+' Std. '+(m%60)+' 
 $('kltabs').innerHTML=KL.map((k,i)=>'<button type="button" class="'+(i?'ghost':'')+'" data-kc="'+i+'">'+k.n+'</button>').join('');
 $('kltabs').onclick=e=>{const b=e.target.closest('[data-kc]');if(!b)return;KC=+b.dataset.kc;[...$('kltabs').children].forEach((x,i)=>x.className=i===KC?'':'ghost');live=[];lastOk=Date.now();$('tb').innerHTML='<tr><td class="empty">Wird geladen …</td></tr>';load()};
 $('hd').innerHTML='<th>Gruppe</th><th>Code</th><th>Erledigt</th>'+COLS.map(c=>'<th class="el">'+c[0]+'</th>').join('')+'<th>Ergebnis</th><th>Punkte</th><th>Spielzeit</th><th>Zuletzt aktiv</th><th></th>';
-const NC=8+COLS.length;const TST=r=>{const c=+r.code||0;if(!c)return '–';const n=Math.floor(c/100),of=c%100||18;return n+' / '+of+' ('+Math.round(n/of*100)+' %)'};
+const NC=8+COLS.length;const TST=r=>{const c=+r.code||0;if(!c)return '–';const n=Math.floor(c/100),of=c%100||18;const pc=Math.round(n/of*1000)/10,G=[[87,1],[73,2],[59,3],[45,4],[18,5],[0,6]];return n+' / '+of+' ('+Math.round(pc)+' %) · Note '+G.find(g=>pc>=g[0])[1]};
 const cells=r=>COLS.map(([_,g])=>{const all=g.every(i=>r.ids.includes(i));return '<td class="el'+(all&&r.used?' full':'')+'"><div class="boxes">'+g.map(i=>{const c=CN[i],d=r.ids.includes(i);return '<span class="bx '+c[2]+(d?' d':'')+'" title="'+esc(c[1]+(d?': erledigt':': offen'))+'">'+(LET[i]||(c[2]==='a'?'A':'Ü'))+'</span>'}).join('')+'</div></td>'}).join('');
 let live=[],key='',hidAt=0,timer=null,lastOk=0;
 function render(){const alle=$('alle').checked,u=live.filter(r=>r.used);

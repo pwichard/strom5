@@ -129,7 +129,7 @@ dl.fb dt{font-weight:700;color:#7a4a08}dl.fb dd{margin:0}
 @keyframes fl{0%{opacity:0}15%{opacity:1}70%{opacity:1}100%{opacity:0}}
 /* Schritte und Arbeitsblatt */
 .step{background:#fffdf6;border:2px solid #dccfae;border-radius:14px;padding:12px 16px;margin:12px 0}
-.step.dim{opacity:.55}
+.step.dim{opacity:.55}.mmbox{border-color:#c98a1a}.mmq{margin:8px 0}.opt.mmright{background:#d7f5e2;border-color:#1f8a4c}.opt.mmwrong{background:#ffe2de;border-color:#b8392b}.mmno{color:#b8392b;font-weight:700;margin:4px 0 0}table.noten tr.me td{background:#ffe9a8;font-weight:700}
 .step>h3{display:flex;align-items:center;gap:10px;color:#7a4a08}
 .num{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#7a4a08;color:#fff;font:700 16px system-ui;flex:none}
 .vgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:4px}
@@ -458,7 +458,7 @@ const TEST=[
  {t:'mc',q:'Wie wird ein Elektromagnet stärker?',o:['Mehr Windungen und Eisenkern','Weniger Windungen','Holzkern'],a:0},
  {t:'mc',q:'Ihr findet ein Ladekabel mit aufgeplatzter Isolierung. Was ist richtig?',o:['Nicht benutzen und Bescheid sagen','Vorsichtig weiter benutzen','Mit nassen Händen anfassen, um es zu prüfen'],a:0}
 ];
-const GRADE=[[87.5,'sehr gut'],[75,'gut'],[62.5,'befriedigend'],[50,'ausreichend'],[25,'mangelhaft'],[0,'ungenügend']];
+const GRADE=[[87,'sehr gut',1],[73,'gut',2],[59,'befriedigend',3],[45,'ausreichend',4],[18,'mangelhaft',5],[0,'ungenügend',6]];
 
 const API="https://script.google.com/macros/s/AKfycbyUeLMaY2zLKpWP3tj8Sfq2VCmBwpRv4xv5segNVkK2QH5UvO67Qnv0gZ9E1Q8G1z7e/exec";
 const KL={"lab": [["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15"], ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O"], ["Rot", "Blau", "Grün", "Gelb", "Orange", "Lila", "Rosa", "Türkis", "Braun", "Grau", "Schwarz", "Weiß", "Gold", "Silber", "Beige"], ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII", "XIII", "XIV", "XV"]], "codes": [["5928", "8932", "8710", "5064", "3412", "7823", "6068", "5668", "2783", "6927", "9898", "3131", "3709", "8360", "9959"], ["1956", "9249", "2033", "8657", "2738", "6518", "7298", "8802", "1102", "7336", "7313", "6273", "8037", "5545", "7770"], ["6293", "7595", "1571", "6733", "7172", "4666", "4249", "8718", "5387", "6677", "2672", "5348", "3386", "8185", "1261"], ["7455", "8743", "8099", "7741", "8576", "4200", "3925", "1305", "3102", "3355", "9095", "5357", "2643", "9165", "2882"]]};
@@ -737,11 +737,33 @@ const VOKM={
   ['Die Nadel im Kompass richtet sich nach ___ aus.','Norden',['Osten','oben','der Lampe']],
   ['Eine Spule mit Eisenkern wird zum ___, wenn Strom fließt.','Elektromagneten',['Nichtleiter','Kurzschluss','Kompass']]]};
 
+/* Mitmachen Pflicht (Philipp 2026-12-15): Partner-Check, 2 Kontrollfragen zum echten Versuch, Lehrkraft bestätigt. [Frage, Optionen, richtige Nr.] */
+const MMCHECK=['Wir haben das Material geholt und den Versuch nach der Anleitung aufgebaut.','Wir haben den Versuch durchgeführt und genau beobachtet.','Wir haben die Sicherheitsregeln eingehalten, die Batterie abgeklemmt und das Material zurückgelegt.'];
+const MMQ={
+ s1:[['Woran erkennt ihr am Lämpchen, ob es heil ist?',['Der dünne Glühdraht im Glas ist nicht gerissen.','Das Glas ist warm.','Das Lämpchen ist schwer.'],0],
+     ['Wie liegen zwei Batterien in der Taschenlampe richtig?',['Hintereinander: Pluspol der einen an den Minuspol der anderen.','Beide Pluspole zeigen zueinander.','Das ist egal, sie passen immer.'],0]],
+ s2:[['Welche Leitungen brachten euer Lämpchen zum Leuchten?',['Alufolienstreifen und Büroklammerkette, der Wollfaden nicht.','Nur der Wollfaden.','Alle drei gleich gut.'],0],
+     ['An wie vielen Stellen schließt man das Lämpchen in der Fassung an?',['An 2 Stellen','An 1 Stelle','An 3 Stellen'],0]],
+ s3:[['Was passierte beim Kupferlackdraht?',['Mit Lack blieb das Lämpchen dunkel, an der abgeschabten Stelle leuchtete es.','Es leuchtete immer.','Es blieb immer dunkel.'],0],
+     ['Was passierte beim Schokoladenpapier?',['Die glänzende Metallseite leitete, die Papierseite nicht.','Beide Seiten leiteten.','Keine Seite leitete.'],0]],
+ s4:[['Eure UND-Schaltung: Wann leuchtete das Lämpchen?',['Nur wenn beide Schalter geschlossen waren.','Sobald ein Schalter geschlossen war.','Immer.'],0],
+     ['Eure ODER-Schaltung: Schalter A geschlossen, Schalter B offen. Was macht das Lämpchen?',['Es leuchtet.','Es bleibt dunkel.','Es flackert.'],0]],
+ s5:[['Welche Schaltung leuchtete heller?',['Die Parallelschaltung','Die Reihenschaltung','Beide gleich hell'],0],
+     ['Reihenschaltung: Ihr dreht ein Lämpchen heraus. Was macht das andere?',['Es geht aus.','Es leuchtet weiter wie vorher.','Es leuchtet heller.'],0]],
+ s6:[['Welche Nennspannung stand auf dem Sockel eures Lämpchens (ungefähr)?',['3,5 bis 4 V','230 V','12 V'],0],
+     ['An welcher Quelle leuchtete euer Lämpchen am hellsten?',['An der Flachbatterie (4,5 V)','An 1 Mignonzelle (1,5 V)','An 2 Mignonzellen (3 V)'],0]],
+ s9:[['Woran habt ihr die durchgebrannte Schmelzsicherung erkannt?',['Im Sichtfenster fehlt das farbige Plättchen (Kennmelder).','Sie ist schwerer.','Das Gehäuse hat eine andere Form.'],0],
+     ['Welche Farbe hat der Schutzleiter im aufgeschnittenen Kabel?',['gelb-grün','braun','blau'],0]],
+ s7:[['Wohin zeigte eure Nadel im Wasser, als sie zur Ruhe kam?',['In dieselbe Richtung wie die Nadel des echten Kompasses (Nord-Süd).','Jedes Mal in eine andere Richtung.','Immer zum Fenster.'],0],
+     ['Wie lagen die Eisenfeilspäne auf dem Blatt über dem Stabmagneten?',['In Linien von Pol zu Pol, an den Polen am dichtesten.','Gleichmäßig verteilt.','Nur in der Mitte des Magneten.'],0]],
+ s8:[['Mit 50 statt 10 Windungen hob euer Elektromagnet …',['mehr Büroklammern.','weniger Büroklammern.','gleich viele Büroklammern.'],0],
+     ['Was passierte mit dem Bleistift statt dem Eisennagel?',['Der Magnet hob kaum noch oder keine Büroklammern.','Er hob viel mehr Büroklammern.','Es wurde heller.'],0]]};
+
 </script>
 <script>
 {
 const KEY='hoehle-strom-v1';
-const DEF={pin:'jwicstrom',showSol:false,markHs:false,seq:true,ftReq:true};
+const DEF={pin:'jwicstrom',showSol:false,markHs:false,seq:true,ftReq:true,mmReq:true,mmLehrer:true,noten:true};
 let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!S||!S.set)S={set:{},prog:{}};
 S.set=Object.assign({},DEF,S.set);S.prog=S.prog||{};S.prog.st=S.prog.st||{};S.prog.gates=S.prog.gates||{};S.prog.cave=S.prog.cave||0;
@@ -816,14 +838,14 @@ function openMsg(t,m){show('<div class="sheet">'+head()+'<h2>'+esc(t)+'</h2><p>'
 function openSt(id,tb){cur=id;tab=tb||'lesen';renderSt()}
 const tasksDone=s=>s.tasks.every((t,k)=>SP(s.id).t[k]&&SP(s.id).t[k].ok);
 function renderSt(){drawScene();const s=byId(cur),p=SP(cur),i=ST.indexOf(s)+1;
- const tabs=[['lesen','① Lesen',false],['mit','② Experiment',p.wbDone],['aw','③ Auswertung',p.awDone],['auf','④ Aufgaben',tasksDone(s)]];
+ const lk=mmOk(s)?'':' 🔒';const tabs=[['lesen','① Lesen',false],['mit','② Experiment',p.wbDone&&mmOk(s)],['aw','③ Auswertung'+lk,p.awDone],['auf','④ Aufgaben'+lk,tasksDone(s)]];
  if(p.solved)tabs.push(['ft','⑤ ✍️ In eigenen Worten',p.ft.done]);
  let h='<div class="sheet">'+head('<span class="pts">'+stPts(cur)+' Punkte</span>')+'<p class="small" style="margin:0">'+esc(CAVES[caveIdx(cur)].name)+'</p><h2>Station '+i+': '+esc(s.name)+'</h2><p class="note">'+esc(s.note)+'</p>';
  h+='<div class="tabs" role="tablist">'+tabs.map(t=>'<button class="tab'+(tab===t[0]?' on':'')+'" type="button" role="tab" aria-selected="'+(tab===t[0])+'" data-tab="'+t[0]+'">'+t[1]+(t[2]?'<span class="ck">✓</span>':'')+'</button>').join('')+'</div>';
  if(tab==='lesen')h+='<div class="info">'+s.lesen+'</div>'+bookHTML(s)+'<div class="row"><button class="btn" type="button" data-tab="mit">Weiter: ② Experiment →</button></div>';
  if(tab==='mit')h+=expHTML(s);
  if(tab==='aw')h+=awHTML(s);
- if(tab==='auf')h+=s.tasks.map((t,k)=>taskHTML(t,k,p.t[k]||{},'st')).join('')+solvedBox(s);
+ if(tab==='auf'&&!mmOk(s))h+=mmLockHTML();else if(tab==='auf')h+=s.tasks.map((t,k)=>taskHTML(t,k,p.t[k]||{},'st')).join('')+solvedBox(s);
  if(tab==='ft')h+=ftHTML(s);
  show(h+'</div>');}
 function missing(s){const p=SP(s.id),m=[];if(!p.wbDone)m.push(['mit','② Experiment']);if(!p.awDone)m.push(['aw','③ Auswertung']);if(!tasksDone(s))m.push(['auf','④ Aufgaben']);return m}
@@ -842,8 +864,9 @@ function expHTML(s){const p=SP(s.id),w=s.ws.verm,v=p.verm;let h='<div class="ste
  h+=v.saved?'<p class="fwdone">✓ Vermutung notiert. Später vergleicht ihr sie mit euren Beobachtungen.</p>':'<div class="row"><button class="btn" type="button" data-vsave>Vermutung festhalten</button></div><div class="msg n" id="vmsg"></div>';
  h+='</div>';
  h+='<div class="step'+(v.saved?'':' dim')+'"><h3><span class="num">2</span> Durchführung</h3>'+(s.safe?'<div class="safe">⚠️ <b>Achtung, Sicherheit:</b> '+esc(s.safe)+'</div>':'')+'<div class="info">'+s.mit+'</div>'+(PHOTOS[s.id]?'<div class="photo"><img src="'+PHOTOS[s.id]+'" alt="'+esc(s.photo||'Versuchsaufbau')+'"></div>':'')+'</div>';
- h+='<div class="step'+(v.saved?'':' dim')+'"><h3><span class="num">3</span> Werkbank</h3>'+(v.saved?wbHTML(s):'<p class="small">Die Werkbank öffnet sich, sobald ihr eure Vermutung festgehalten habt.</p>')+'</div>';
- if(p.wbDone)h+='<div class="row"><button class="btn" type="button" data-tab="aw">Weiter: ③ Auswertung →</button></div>';
+ h+=mmHTML(s);
+ h+='<div class="step'+(v.saved?'':' dim')+'"><h3><span class="num">'+(S.set.mmReq?4:3)+'</span> Werkbank</h3>'+(v.saved?wbHTML(s):'<p class="small">Die Werkbank öffnet sich, sobald ihr eure Vermutung festgehalten habt.</p>')+'</div>';
+ if(p.wbDone&&mmOk(s))h+='<div class="row"><button class="btn" type="button" data-tab="aw">Weiter: ③ Auswertung →</button></div>';else if(p.wbDone)h+='<div class="hint">Werkbank erledigt. Jetzt noch Schritt 3: den echten Versuch abschließen.</div>';
  return h}
 
 /* ---------- Auswertung (Arbeitsblatt) ---------- */
@@ -855,7 +878,7 @@ function cellHTML(c,r,k,s){const p=SP(s.id),key=r+'-'+k,val=p.aw.c[key],done=p.a
  if(c.num)return '<td><input type="number" inputmode="numeric" min="0" data-cell="'+key+'" value="'+esc(val==null?'':val)+'"'+(done?' readonly':'')+' style="max-width:110px"></td>';
  const sel=done&&c.a!=null?c.a:val;
  return '<td'+(bad?' class="bad"':'')+'><select data-cell="'+key+'"'+(done?' disabled':'')+'><option value="">–</option>'+c.o.map((o,m)=>'<option value="'+m+'"'+(sel===m?' selected':'')+'>'+esc(o)+'</option>').join('')+'</select>'+(c.a!=null?'<span class="sol">'+esc(c.o[c.a])+'</span>':'')+'</td>'}
-function awHTML(s){const p=SP(s.id),w=s.ws;if(!p.wbDone)return '<div class="hint">Macht zuerst das ② Experiment mit der Werkbank. Dann wertet ihr hier aus.</div><div class="row"><button class="btn" type="button" data-tab="mit">② Experiment</button></div>';
+function awHTML(s){const p=SP(s.id),w=s.ws;if(!mmOk(s))return mmLockHTML();if(!p.wbDone)return '<div class="hint">Macht zuerst das ② Experiment mit der Werkbank. Dann wertet ihr hier aus.</div><div class="row"><button class="btn" type="button" data-tab="mit">② Experiment</button></div>';
  const hasB=!w.verm.col&&!w.verm.multi&&p.verm.txt;
  let h='<div class="awsheet"><div class="awhead"><b>Arbeitsblatt · Station '+(ST.indexOf(s)+1)+': '+esc(s.name)+'</b><span>Name: ______________ Datum: ________</span></div>';
  h+='<div class="step"><h3><span class="num">A</span> '+esc(w.tab.title)+'</h3><div class="tblwrap"><table class="ws"><thead><tr>'+w.tab.cols.map(c=>'<th>'+esc(c)+'</th>').join('')+'</tr></thead><tbody>'+w.tab.rows.map((row,r)=>'<tr><th scope="row">'+esc(row[0])+'</th>'+row.slice(1).map((c,k)=>cellHTML(c,r,k+1,s)).join('')+'</tr>').join('')+'</tbody></table></div></div>';
@@ -1020,7 +1043,7 @@ function submitTest(){const els=[...document.querySelectorAll('#testform .task')
  const right=vals.map((v,k)=>isRight(TEST[k],v));const n=right.filter(Boolean).length;const pc=Math.round(n/TEST.length*1000)/10;
  S.prog.test={n,of:TEST.length,pc,pts:n*2,right,when:new Date().toISOString().slice(0,10)};save();showTestResult()}
 function showTestResult(){const r=S.prog.test;const g=GRADE.find(x=>r.pc>=x[0]);
- show('<div class="sheet">'+head()+'<h2>🌞 Ihr seid draußen!</h2><p class="note">„Geschafft! Ihr habt euch mit Batterie, Alufolie und einem Nagel selbst aus vier Höhlen gerettet. Ich bin stolz auf euch!“ – Frau Funke</p><div class="info"><p><b>Prüfung:</b> '+r.n+' von '+r.of+' richtig ('+String(r.pc).replace('.',',')+' %) – <b>'+g[1]+'</b></p><p><b>Gesamtpunkte:</b> '+allPts()+'</p><p class="small">Falsch beantwortet: '+(r.right.map((x,i)=>x?null:'Frage '+(i+1)).filter(Boolean).join(', ')||'keine')+'</p></div><p>Zeigt dieses Ergebnis eurer Lehrkraft. Weiterspiel-Code: <span class="code">'+makeCode()+'</span></p></div>')}
+ show('<div class="sheet">'+head()+'<h2>🌞 Ihr seid draußen!</h2><p class="note">„Geschafft! Ihr habt euch mit Batterie, Alufolie und einem Nagel selbst aus vier Höhlen gerettet. Ich bin stolz auf euch!“ – Frau Funke</p><div class="info"><p><b>Prüfung:</b> '+r.n+' von '+r.of+' richtig ('+String(r.pc).replace('.',',')+' %)'+(S.set.noten?' – Note <b>'+g[2]+' ('+g[1]+')</b>':'')+'</p><p><b>Gesamtpunkte:</b> '+allPts()+'</p><p class="small">Falsch beantwortet: '+(r.right.map((x,i)=>x?null:'Frage '+(i+1)).filter(Boolean).join(', ')||'keine')+'</p></div>'+(S.set.noten?notenHTML(r):'')+'<p>Zeigt dieses Ergebnis eurer Lehrkraft. Weiterspiel-Code: <span class="code">'+makeCode()+'</span></p></div>')}
 
 /* ---------- Weiterspiel-Code ---------- */
 const AL='23456789ABCDEFGHJKLMNPQRSTUVWXYZ';
@@ -1032,7 +1055,7 @@ function loadCode(){const raw=$('codein').value.toUpperCase().replace(/[^0-9A-Z]
  const d=raw.slice(1,8),ck=raw[8];let c=0;for(let i=0;i<7;i++){const x=AL.indexOf(d[i]);if(x<0){m.textContent='Unbekanntes Zeichen im Code.';m.className='msg n';return}c+=x*(i+3)}
  if(AL[c%32]!==ck){m.textContent='Der Code stimmt nicht. Bitte genau abschreiben.';m.className='msg n';return}
  let v=0;for(let i=0;i<7;i++)v=v*32+AL.indexOf(d[i]);const gw=Math.floor(v/2**31)%16;if(gw){S.prog.who={k:Math.floor(v/2**29)%4,g:gw-1}}const bit=n=>Math.floor(v/2**n)%2===1;
- ST.forEach((s,i)=>{const p=SP(s.id);if(bit(i)){s.tasks.forEach((t,k)=>{p.t[k]={ok:true,tries:0}});p.wbDone=true;p.awDone=true;p.verm.saved=true;p.solved=true}if(bit(i+10)){p.ft.done=true;if(!p.ft.txt)p.ft.txt='(per Code übernommen)'}});
+ ST.forEach((s,i)=>{const p=SP(s.id);if(bit(i)){s.tasks.forEach((t,k)=>{p.t[k]={ok:true,tries:0}});p.wbDone=true;p.awDone=true;p.verm.saved=true;p.mm=Object.assign(p.mm||{},{done:true});p.solved=true}if(bit(i+10)){p.ft.done=true;if(!p.ft.txt)p.ft.txt='(per Code übernommen)'}});
  CAVES.forEach((cv,i)=>{if(bit(25+i)){S.prog.gates[cv.id]=true;S.prog.cave=Math.max(S.prog.cave,Math.min(i+1,CAVES.length-1))}});
  const tn=Math.floor(v/2**20)%32;if(tn&&!S.prog.test)S.prog.test={n:tn,of:TEST.length,pc:Math.round(tn/TEST.length*1000)/10,pts:tn*2,right:TEST.map((x,i)=>i<tn),when:'per Code'};
  save();const cs=document.querySelector('.sheet .code');if(cs)cs.textContent=makeCode();m.textContent='Übernommen! '+ST.filter(s=>solved(s.id)).length+' Stationen gelöst.';m.className='msg y';drawScene();if(!S.prog.intro&&$('saferead')){const ck=$('saferead').checked;openIntro();$('saferead').checked=ck}}
@@ -1041,7 +1064,7 @@ function loadCode(){const raw=$('codein').value.toUpperCase().replace(/[^0-9A-Z]
 $('gear').onclick=()=>show('<div class="panel">'+head()+'<h2>Lehrkraftbereich</h2><div class="row"><input type="password" id="pinin" placeholder="Passwort" autocomplete="off"><button class="btn" type="button" data-pin>Öffnen</button></div><div class="msg n" id="pinmsg"></div></div>');
 let resetArm=null;
 function renderPanel(){const tog=(k,l)=>'<label class="tog"><input type="checkbox" data-set="'+k+'"'+(S.set[k]?' checked':'')+'> '+l+'</label>';
- let h='<div class="panel">'+head()+'<h2>Lehrkraftbereich</h2><section><h3>⚠️ Sicherheit – bitte vor dem Einsatz lesen</h3>'+SAFE_LK+'<p><b>Regeln für die Schülerinnen und Schüler</b> (werden beim Start angezeigt und müssen bestätigt werden):</p>'+rulesHTML()+'</section><section><h3>Klasse und Gruppe auf diesem Gerät</h3><p>'+(S.prog.who?'<b>'+esc(whoLong())+'</b>':'noch nicht gewählt')+'</p><div class="row"><button class="btn small ghost" type="button" data-whoreset>Gruppe abmelden (Spielstand auf diesem Gerät löschen)</button></div>'+'</section><section><h3>Einstellungen (nur auf diesem Gerät)</h3>'+tog('showSol','Lösungen bei Aufgaben und Arbeitsblättern anzeigen')+tog('markHs','Klickflächen in der Höhle markieren')+tog('seq','Sperren: Höhlen nacheinander (Gitter), Station 1 zuerst, 9 nach 8. Aus = alles frei, z. B. wenn Gruppen parallel an verschiedenen Experimenten arbeiten')+tog('ftReq','Erklärungen in eigenen Worten vor dem Gitter verlangen')+'</section>';
+ let h='<div class="panel">'+head()+'<h2>Lehrkraftbereich</h2><section><h3>⚠️ Sicherheit – bitte vor dem Einsatz lesen</h3>'+SAFE_LK+'<p><b>Regeln für die Schülerinnen und Schüler</b> (werden beim Start angezeigt und müssen bestätigt werden):</p>'+rulesHTML()+'</section><section><h3>Klasse und Gruppe auf diesem Gerät</h3><p>'+(S.prog.who?'<b>'+esc(whoLong())+'</b>':'noch nicht gewählt')+'</p><div class="row"><button class="btn small ghost" type="button" data-whoreset>Gruppe abmelden (Spielstand auf diesem Gerät löschen)</button></div>'+'</section><section><h3>Einstellungen (nur auf diesem Gerät)</h3>'+tog('showSol','Lösungen bei Aufgaben und Arbeitsblättern anzeigen')+tog('markHs','Klickflächen in der Höhle markieren')+tog('seq','Sperren: Höhlen nacheinander (Gitter), Station 1 zuerst, 9 nach 8. Aus = alles frei, z. B. wenn Gruppen parallel an verschiedenen Experimenten arbeiten')+tog('ftReq','Erklärungen in eigenen Worten vor dem Gitter verlangen')+tog('mmReq','Echter Versuch ist Pflicht: Auswertung und Aufgaben öffnen sich erst nach Partner-Check und 2 Kontrollfragen')+tog('mmLehrer','Dazu muss die Lehrkraft den Versuch mit dem Passwort bestätigen')+tog('noten','Notenspiegel nach der Abschlussprüfung zeigen')+'</section>';
  h+='<section><h3>Fortschritt</h3><table><thead><tr><th>Station</th><th>Status</th><th>Fehlversuche</th><th>Punkte</th><th></th></tr></thead><tbody>'+ST.map((s,i)=>{const p=SP(s.id);const err=Object.values(p.t).reduce((n,t)=>n+(t.tries||0),0)+(p.aw.tries||0);
   return '<tr><td>H'+(caveIdx(s.id)+1)+' · '+(i+1)+'. '+esc(s.name)+'</td><td>'+(p.solved?'<span class="okc">gelöst</span>':'offen'+(p.wbDone?' · Exp ✓':'')+(p.awDone?' · AB ✓':''))+(p.ft.done?' · ✍️ ✓':p.solved?' · ✍️ offen':'')+'</td><td>'+err+(p.tries?' (+'+p.tries+' Werkbank)':'')+'</td><td>'+stPts(s.id)+'</td><td><div class="row" style="margin:0">'+(p.solved?'':'<button class="btn small" type="button" data-tsolve="'+s.id+'">Als gelöst markieren</button>')+(p.ft.done?'':'<button class="btn small ghost" type="button" data-tft="'+s.id+'">Erklärung erfüllt</button>')+'<button class="btn small ghost" type="button" data-treset="'+s.id+'">Zurücksetzen</button></div></td></tr>'}).join('')+'</tbody></table>';
  h+='<p>Gitter: '+CAVES.map((c,i)=>'H'+(i+1)+' '+(gateOk(i)?'🔓':'🔒')).join(' · ')+' <button class="btn small ghost" type="button" data-tgate>Nächstes Gitter öffnen</button></p>';
@@ -1054,7 +1077,7 @@ function renderPanel(){const tog=(k,l)=>'<label class="tog"><input type="checkbo
 function panelClick(t){if(!document.querySelector('.panel [data-tall]'))return;
  if(t.closest('[data-whoreset]')){if(SYNCT){clearTimeout(SYNCT);sendNow()}localStorage.removeItem(PINK);S.prog={st:{},gates:{},cave:0};save();drawScene();openIntro();return}
  const st=t.closest('[data-set]');if(st){S.set[st.dataset.set]=st.checked;save();drawScene();return}
- const a=t.closest('[data-tsolve]');if(a){const s=byId(a.dataset.tsolve),p=SP(s.id);s.tasks.forEach((x,k)=>{if(!(p.t[k]&&p.t[k].ok))p.t[k]={ok:true,tries:(p.t[k]||{}).tries||0}});p.wbDone=true;p.awDone=true;p.verm.saved=true;p.solved=true;if(!p.ft.done){p.ft.done=true;p.ft.teach=true}save();renderPanel();return}
+ const a=t.closest('[data-tsolve]');if(a){const s=byId(a.dataset.tsolve),p=SP(s.id);s.tasks.forEach((x,k)=>{if(!(p.t[k]&&p.t[k].ok))p.t[k]={ok:true,tries:(p.t[k]||{}).tries||0}});p.wbDone=true;p.awDone=true;p.verm.saved=true;p.mm=Object.assign(p.mm||{},{done:true});p.solved=true;if(!p.ft.done){p.ft.done=true;p.ft.teach=true}save();renderPanel();return}
  const b=t.closest('[data-tft]');if(b){const p=SP(b.dataset.tft);p.ft.done=true;p.ft.teach=true;save();renderPanel();return}
  const c=t.closest('[data-treset]');if(c){delete S.prog.st[c.dataset.treset];save();renderPanel();return}
  if(t.closest('[data-tgate]')){const i=CAVES.findIndex((x,j)=>!gateOk(j));if(i>=0){S.prog.gates[CAVES[i].id]=true;if(i<CAVES.length-1)S.prog.cave=i+1}save();renderPanel();return}
@@ -1102,6 +1125,33 @@ $('ov').addEventListener('click',e=>{const t=e.target;if(!VQ)return;const b=t.cl
  if(b){const it=VQ.q[0],m=+b.dataset.vok,ok=it.o[m]===it.a;VQ.last=ok;if(!ok)VQ.wrong++;return vokShow({ok,pick:m})}
  if(t.closest('[data-voknext]')){const it=VQ.q.shift();if(VQ.last)VQ.n++;else{it.o=it.o.slice().sort(()=>Math.random()-.5);VQ.q.push(it)}return vokShow()}
  if(t.closest('[data-vokgate]')){const ci=VQ.ci;VQ=null;return openGate(ci)}});
+
+/* ---------- Mitmachen Pflicht: Partner-Check, Kontrollfragen, Lehrkraft ---------- */
+function MM(s){const p=SP(s.id);p.mm=p.mm||{};p.mm.c=p.mm.c||[];p.mm.q=p.mm.q||{};return p.mm}
+function mmOk(s){const p=SP(s.id);return !S.set.mmReq||p.solved||!!(p.mm&&p.mm.done)}
+function mmQ(s){return MMQ[s.id]||[]}
+function mmLockHTML(){return '<div class="hint">🔒 Erst den <b>echten Versuch</b> machen: Im Reiter ② Experiment, Schritt 3, hakt ihr den Partner-Check ab, beantwortet die zwei Kontrollfragen'+(S.set.mmLehrer?' und lasst euch den Versuch von der Lehrkraft bestätigen':'')+'. Dann öffnen sich Auswertung und Aufgaben.</div><div class="row"><button class="btn" type="button" data-tab="mit">② Experiment</button></div>'}
+function mmState(s){const m=MM(s),qs=mmQ(s);const chk=MMCHECK.every((x,j)=>m.c[j]);const qok=qs.every((q,j)=>m.q[j]===q[2]);return {chk,qok,lk:!S.set.mmLehrer||!!m.lk}}
+function mmHTML(s){if(!S.set.mmReq)return '';const p=SP(s.id),m=MM(s),qs=mmQ(s),st=mmState(s),dis=m.done?' disabled':'',open=p.verm.saved;
+ let h='<div class="step mmbox'+(open?'':' dim')+'" id="mmbox"><h3><span class="num">3</span> Echter Versuch erledigt?</h3>';
+ if(!open)return h+'<p class="small">Haltet zuerst eure Vermutung fest. Dann macht ihr den echten Versuch.</p></div>';
+ if(m.done)return h+'<div class="okbox">✓ Echter Versuch erledigt'+(S.set.mmLehrer?' und von der Lehrkraft bestätigt':'')+'.</div></div>';
+ h+='<p><b>a) Partner-Check:</b> Hakt nur ab, was ihr wirklich gemacht habt.</p>'+MMCHECK.map((x,j)=>'<label class="opt"><input type="checkbox" data-mmc="'+j+'"'+(m.c[j]?' checked':'')+dis+'><span>'+esc(x)+'</span></label>').join('');
+ h+='<p style="margin-top:12px"><b>b) Kontrollfragen:</b> Die könnt ihr nur beantworten, wenn ihr den Versuch gemacht habt.</p>';
+ qs.forEach((q,j)=>{const ord=mmOrd(s.id,j,q[1].length);h+='<div class="mmq"><p><b>'+(j+1)+'. '+esc(q[0])+'</b></p>'+ord.map(o=>{const pick=m.q[j]===o,cls=pick?(o===q[2]?' mmright':' mmwrong'):'';return '<label class="opt'+cls+'"><input type="radio" name="mmq'+j+'" data-mmq="'+j+'" value="'+o+'"'+(pick?' checked':'')+dis+'><span>'+esc(q[1][o])+'</span></label>'}).join('')+(m.q[j]!==undefined&&m.q[j]!==q[2]?'<p class="mmno">Das stimmt nicht mit dem Versuch überein. Schaut noch einmal genau hin und wählt neu.</p>':'')+'</div>'});
+ if(S.set.mmLehrer){h+='<p style="margin-top:12px"><b>c) Lehrkraft bestätigt:</b> '+(st.chk&&st.qok?'Ruft eure Lehrkraft. Sie schaut sich euren Aufbau an und gibt ihr Passwort ein.':'Erst wenn a) und b) erledigt sind.')+'</p>';
+  if(st.chk&&st.qok)h+='<div class="row"><input type="password" id="mmpin" placeholder="Passwort der Lehrkraft" autocomplete="off" style="font:16px system-ui;min-height:44px;padding:6px 10px;border-radius:10px;border:2px solid #a8895a"><button class="btn" type="button" data-mmlk>Bestätigen</button></div><div class="msg n" id="mmmsg"></div>'}
+ return h+'</div>'}
+function mmOrd(id,j,n){let x=0;for(const c of id+j)x=(x*31+c.charCodeAt(0))%997;const a=[...Array(n).keys()];for(let i=n-1;i>0;i--){x=(x*131+7)%997;const k=x%(i+1);[a[i],a[k]]=[a[k],a[i]]}return a}
+function mmFinish(s){const m=MM(s),st=mmState(s);if(st.chk&&st.qok&&st.lk&&!m.done){m.done=true;save();renderSt();const b=$('mmbox');if(b)b.scrollIntoView({block:'center'});return true}return false}
+function mmRedraw(){renderSt();const b=$('mmbox');if(b)b.scrollIntoView({block:'center'})}
+$('ov').addEventListener('change',e=>{const t=e.target;if(!cur)return;const s=byId(cur);if(!s)return;
+ if(t.matches('[data-mmc]')){MM(s).c[+t.dataset.mmc]=t.checked;save();if(!mmFinish(s))mmRedraw();return}
+ if(t.matches('[data-mmq]')){MM(s).q[+t.dataset.mmq]=+t.value;save();if(!mmFinish(s))mmRedraw();return}});
+$('ov').addEventListener('click',e=>{if(!e.target.closest('[data-mmlk]')||!cur)return;const s=byId(cur);if(($('mmpin').value||'').trim()===S.set.pin){MM(s).lk=true;save();mmFinish(s)}else{$('mmmsg').textContent='Das Passwort stimmt nicht.'}});
+function notenHTML(r){const my=GRADE.find(x=>r.pc>=x[0]);let h='<div class="info"><h3>Notenspiegel der Prüfung</h3><table class="ws noten"><thead><tr><th>Note</th><th>ab … %</th><th>richtige Antworten (von '+r.of+')</th></tr></thead><tbody>';
+ GRADE.forEach((g,i)=>{const lo=Math.ceil(g[0]*r.of/100-1e-9),hi=i?Math.ceil(GRADE[i-1][0]*r.of/100-1e-9)-1:r.of;h+='<tr'+(g===my?' class="me"':'')+'><td><b>'+g[2]+'</b> '+esc(g[1])+'</td><td>'+(g[0]?g[0]+' %':'unter '+GRADE[i-1][0]+' %')+'</td><td>'+(lo<=hi?(lo===hi?lo:lo+' – '+hi):'–')+'</td></tr>'});
+ return h+'</tbody></table><p class="small">Eure Zeile ist markiert.</p></div>'}
 }
 
 </script>
