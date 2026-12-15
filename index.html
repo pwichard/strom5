@@ -129,7 +129,7 @@ dl.fb dt{font-weight:700;color:#7a4a08}dl.fb dd{margin:0}
 @keyframes fl{0%{opacity:0}15%{opacity:1}70%{opacity:1}100%{opacity:0}}
 /* Schritte und Arbeitsblatt */
 .step{background:#fffdf6;border:2px solid #dccfae;border-radius:14px;padding:12px 16px;margin:12px 0}
-.step.dim{opacity:.55}.mmbox{border-color:#c98a1a}.mmq{margin:8px 0}.opt.mmright{background:#d7f5e2;border-color:#1f8a4c}.opt.mmwrong{background:#ffe2de;border-color:#b8392b}.mmno{color:#b8392b;font-weight:700;margin:4px 0 0}table.noten tr.me td{background:#ffe9a8;font-weight:700}
+.step.dim{opacity:.55}.phases{display:flex;flex-wrap:wrap;align-items:stretch;gap:6px;margin:6px 0 10px}.ph{flex:1 1 150px;border:2px solid #dccfae;border-radius:12px;padding:6px 10px;background:#fffdf6;opacity:.6}.ph b{display:block}.ph span{font-size:13px;color:#6b5a3a}.ph.on{opacity:1;border-color:#c98a1a;background:#fff2cc}.ph.done{opacity:.85;border-color:#1f8a4c}.pharr{align-self:center;color:#a8895a;font-weight:700}.sich{background:#eef6ee;border:2px solid #9cc9a3;border-radius:14px;padding:10px 14px;margin-top:10px}.hs.wait{outline:3px dashed #ffc94a}.mmbox{border-color:#c98a1a}.mmq{margin:8px 0}.opt.mmright{background:#d7f5e2;border-color:#1f8a4c}.opt.mmwrong{background:#ffe2de;border-color:#b8392b}.mmno{color:#b8392b;font-weight:700;margin:4px 0 0}table.noten tr.me td{background:#ffe9a8;font-weight:700}
 .step>h3{display:flex;align-items:center;gap:10px;color:#7a4a08}
 .num{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#7a4a08;color:#fff;font:700 16px system-ui;flex:none}
 .vgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:4px}
@@ -759,11 +759,14 @@ const MMQ={
  s8:[['Mit 50 statt 10 Windungen hob euer Elektromagnet …',['mehr Büroklammern.','weniger Büroklammern.','gleich viele Büroklammern.'],0],
      ['Was passierte mit dem Bleistift statt dem Eisennagel?',['Der Magnet hob kaum noch oder keine Büroklammern.','Er hob viel mehr Büroklammern.','Es wurde heller.'],0]]};
 
+/* Klassen-Takt (Philipp 2026-12-15): alle machen dieselbe Station, Lehrkraft gibt sie mit einem Freigabe-Wort frei, danach gemeinsame Sicherung. */
+const TAKTW={s1:'FUNKE',s2:'DRAHT',s3:'KUPFER',s4:'SCHALTER',s5:'FLUSS',s6:'VOLT',s9:'SICHERUNG',s7:'KOMPASS',s8:'SPULE'};
+
 </script>
 <script>
 {
 const KEY='hoehle-strom-v1';
-const DEF={pin:'jwicstrom',showSol:false,markHs:false,seq:true,ftReq:true,mmReq:true,mmLehrer:true,noten:true};
+const DEF={pin:'jwicstrom',showSol:false,markHs:false,seq:true,ftReq:true,mmReq:true,mmLehrer:true,noten:true,takt:true};
 let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!S||!S.set)S={set:{},prog:{}};
 S.set=Object.assign({},DEF,S.set);S.prog=S.prog||{};S.prog.st=S.prog.st||{};S.prog.gates=S.prog.gates||{};S.prog.cave=S.prog.cave||0;
@@ -800,8 +803,10 @@ const solved=id=>!!SP(id).solved;
 const ftDone=id=>!!SP(id).ft.done;
 const gateOk=i=>!!S.prog.gates[CAVES[i].id];
 const caveOpen=i=>!S.set.seq||i===0||gateOk(i-1);
-const locked=s=>{if(!S.set.seq||solved(s.id))return false;const ci=caveIdx(s.id);if(!caveOpen(ci))return true;if(s.id!=='s1'&&ci===0&&!solved('s1'))return true;return (s.needs||[]).some(n=>!solved(n))};
-const lockMsg=s=>{const ci=caveIdx(s.id);if(!caveOpen(ci))return 'Diese Höhle ist noch hinter einem Gitter.';if(s.id!=='s1'&&ci===0&&!solved('s1'))return 'Es ist zu dunkel! Repariert zuerst die Taschenlampe (Station 1).';return 'Zuerst: '+(s.needs||[]).filter(n=>!solved(n)).map(n=>byId(n).name).join(', ')+'.'};
+const locked=s=>locked0(s)||(S.set.takt&&!solved(s.id)&&!(S.prog.rel||{})[s.id]);
+const tPrev=s=>{const i=ST.indexOf(s);return S.set.takt&&i>0&&!solved(ST[i-1].id)?ST[i-1]:null};
+const locked0=s=>{if(solved(s.id))return false;if(tPrev(s))return true;if(!S.set.seq)return false;const ci=caveIdx(s.id);if(!caveOpen(ci))return true;if(s.id!=='s1'&&ci===0&&!solved('s1'))return true;return (s.needs||[]).some(n=>!solved(n))};
+const lockMsg=s=>{const tp=tPrev(s);if(tp&&caveOpen(caveIdx(s.id)))return 'Erst Station '+(ST.indexOf(tp)+1)+' („'+tp.name+'“) abschließen. Im Klassen-Takt geht es Station für Station.';const ci=caveIdx(s.id);if(!caveOpen(ci))return 'Diese Höhle ist noch hinter einem Gitter.';if(s.id!=='s1'&&ci===0&&!solved('s1'))return 'Es ist zu dunkel! Repariert zuerst die Taschenlampe (Station 1).';return 'Zuerst: '+(s.needs||[]).filter(n=>!solved(n)).map(n=>byId(n).name).join(', ')+'.'};
 const caveDone=i=>CAVES[i].st.every(id=>solved(id)&&(!S.set.ftReq||ftDone(id)));
 let cur=null,tab='lesen';
 
@@ -814,7 +819,7 @@ function drawScene(){const ci=S.prog.cave,c=CAVES[ci],sc=$('scene');
  sc.style.backgroundImage='url('+(BGX[c.id]||BG)+')';sc.style.setProperty('--ar',BGX[c.id]?(c.ar||16/9):16/9);
  sc.classList.toggle('dark',ci===0&&!solved('s1'));
  sc.innerHTML='<div class="cavelbl">'+esc(c.name)+' · '+esc(c.goal)+'</div>'+c.hs.map(h=>{let cls='hs';const s=byId(h.id);
-  if(s){if(solved(s.id))cls+=' done';else if(locked(s))cls+=' lock';if(solved(s.id)&&!ftDone(s.id))cls+=' ftopen'}
+  if(s){if(solved(s.id))cls+=' done';else if(!locked0(s)&&locked(s))cls+=' wait';else if(locked(s))cls+=' lock';if(solved(s.id)&&!ftDone(s.id))cls+=' ftopen'}
   if(h.id==='gate'){if(gateOk(ci))cls+=' done';else if(!caveDone(ci))cls+=' lock'}
   if(EXTRA[h.id]){cls+=' extra';if((S.prog.extra||{})[h.id])cls+=' done'}
   const lab=s?(ST.indexOf(s)+1)+' · '+h.name:h.name;
@@ -824,6 +829,7 @@ function drawScene(){const ci=S.prog.cave,c=CAVES[ci],sc=$('scene');
  document.body.classList.toggle('markhs',!!S.set.markHs);document.body.classList.toggle('showsol',!!S.set.showSol)}
 $('scene').addEventListener('click',e=>{const b=e.target.closest('[data-hs]');if(!b)return;const id=b.dataset.hs;
  if(EXTRA[id])return openExtra(id); if(id==='bag')return openBag();if(id==='gate')return openGate(S.prog.cave);const s=byId(id);
+ if(!locked0(s)&&locked(s))return openRelease(s);
  if(locked(s)){b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');return openMsg(s.name,lockMsg(s))}
  openSt(id,solved(id)&&!ftDone(id)?'ft':'lesen')});
 
@@ -840,7 +846,7 @@ const tasksDone=s=>s.tasks.every((t,k)=>SP(s.id).t[k]&&SP(s.id).t[k].ok);
 function renderSt(){drawScene();const s=byId(cur),p=SP(cur),i=ST.indexOf(s)+1;
  const lk=mmOk(s)?'':' 🔒';const tabs=[['lesen','① Lesen',false],['mit','② Experiment',p.wbDone&&mmOk(s)],['aw','③ Auswertung'+lk,p.awDone],['auf','④ Aufgaben'+lk,tasksDone(s)]];
  if(p.solved)tabs.push(['ft','⑤ ✍️ In eigenen Worten',p.ft.done]);
- let h='<div class="sheet">'+head('<span class="pts">'+stPts(cur)+' Punkte</span>')+'<p class="small" style="margin:0">'+esc(CAVES[caveIdx(cur)].name)+'</p><h2>Station '+i+': '+esc(s.name)+'</h2><p class="note">'+esc(s.note)+'</p>';
+ let h='<div class="sheet">'+head('<span class="pts">'+stPts(cur)+' Punkte</span>')+'<p class="small" style="margin:0">'+esc(CAVES[caveIdx(cur)].name)+'</p><h2>Station '+i+': '+esc(s.name)+'</h2>'+phaseHTML(s)+'<p class="note">'+esc(s.note)+'</p>';
  h+='<div class="tabs" role="tablist">'+tabs.map(t=>'<button class="tab'+(tab===t[0]?' on':'')+'" type="button" role="tab" aria-selected="'+(tab===t[0])+'" data-tab="'+t[0]+'">'+t[1]+(t[2]?'<span class="ck">✓</span>':'')+'</button>').join('')+'</div>';
  if(tab==='lesen')h+='<div class="info">'+s.lesen+'</div>'+bookHTML(s)+'<div class="row"><button class="btn" type="button" data-tab="mit">Weiter: ② Experiment →</button></div>';
  if(tab==='mit')h+=expHTML(s);
@@ -849,7 +855,7 @@ function renderSt(){drawScene();const s=byId(cur),p=SP(cur),i=ST.indexOf(s)+1;
  if(tab==='ft')h+=ftHTML(s);
  show(h+'</div>');}
 function missing(s){const p=SP(s.id),m=[];if(!p.wbDone)m.push(['mit','② Experiment']);if(!p.awDone)m.push(['aw','③ Auswertung']);if(!tasksDone(s))m.push(['auf','④ Aufgaben']);return m}
-function solvedBox(s){const p=SP(s.id);if(p.solved)return '<div class="merk"><h3>📓 Merkheft-Eintrag</h3><p>'+s.merk+'</p></div><div class="okbox">Lichtpunkt '+(ST.indexOf(s)+1)+' leuchtet! Jetzt noch: ✍️ In eigenen Worten erklären.</div><div class="row"><button class="btn gold" type="button" data-tab="ft">✍️ Erklären</button></div>';
+function solvedBox(s){const p=SP(s.id);if(p.solved)return '<div class="merk"><h3>📓 Merkheft-Eintrag</h3><p>'+s.merk+'</p></div>'+sichHTML(s)+'<div class="okbox">Lichtpunkt '+(ST.indexOf(s)+1)+' leuchtet! Jetzt noch: ✍️ In eigenen Worten erklären.</div><div class="row"><button class="btn gold" type="button" data-tab="ft">✍️ Erklären</button></div>';
  const m=missing(s);if(m.length&&m.length<3)return '<div class="hint">Noch offen: '+m.map(x=>'<button class="btn small ghost" type="button" data-tab="'+x[0]+'">'+x[1]+'</button>').join(' ')+'</div>';return ''}
 function checkSolve(s){const p=SP(s.id);if(p.solved)return false;if(tasksDone(s)&&p.wbDone&&p.awDone){p.solved=true;save();return true}return false}
 function afterSolve(s){tab='auf';renderSt();if(s.id==='s1')flashLight();setTimeout(()=>{const m=document.querySelector('.merk');if(m)m.scrollIntoView({block:'center'})},50)}
@@ -1064,7 +1070,7 @@ function loadCode(){const raw=$('codein').value.toUpperCase().replace(/[^0-9A-Z]
 $('gear').onclick=()=>show('<div class="panel">'+head()+'<h2>Lehrkraftbereich</h2><div class="row"><input type="password" id="pinin" placeholder="Passwort" autocomplete="off"><button class="btn" type="button" data-pin>Öffnen</button></div><div class="msg n" id="pinmsg"></div></div>');
 let resetArm=null;
 function renderPanel(){const tog=(k,l)=>'<label class="tog"><input type="checkbox" data-set="'+k+'"'+(S.set[k]?' checked':'')+'> '+l+'</label>';
- let h='<div class="panel">'+head()+'<h2>Lehrkraftbereich</h2><section><h3>⚠️ Sicherheit – bitte vor dem Einsatz lesen</h3>'+SAFE_LK+'<p><b>Regeln für die Schülerinnen und Schüler</b> (werden beim Start angezeigt und müssen bestätigt werden):</p>'+rulesHTML()+'</section><section><h3>Klasse und Gruppe auf diesem Gerät</h3><p>'+(S.prog.who?'<b>'+esc(whoLong())+'</b>':'noch nicht gewählt')+'</p><div class="row"><button class="btn small ghost" type="button" data-whoreset>Gruppe abmelden (Spielstand auf diesem Gerät löschen)</button></div>'+'</section><section><h3>Einstellungen (nur auf diesem Gerät)</h3>'+tog('showSol','Lösungen bei Aufgaben und Arbeitsblättern anzeigen')+tog('markHs','Klickflächen in der Höhle markieren')+tog('seq','Sperren: Höhlen nacheinander (Gitter), Station 1 zuerst, 9 nach 8. Aus = alles frei, z. B. wenn Gruppen parallel an verschiedenen Experimenten arbeiten')+tog('ftReq','Erklärungen in eigenen Worten vor dem Gitter verlangen')+tog('mmReq','Echter Versuch ist Pflicht: Auswertung und Aufgaben öffnen sich erst nach Partner-Check und 2 Kontrollfragen')+tog('mmLehrer','Dazu muss die Lehrkraft den Versuch mit dem Passwort bestätigen')+tog('noten','Notenspiegel nach der Abschlussprüfung zeigen')+'</section>';
+ let h='<div class="panel">'+head()+'<h2>Lehrkraftbereich</h2><section><h3>⚠️ Sicherheit – bitte vor dem Einsatz lesen</h3>'+SAFE_LK+'<p><b>Regeln für die Schülerinnen und Schüler</b> (werden beim Start angezeigt und müssen bestätigt werden):</p>'+rulesHTML()+'</section><section><h3>Klasse und Gruppe auf diesem Gerät</h3><p>'+(S.prog.who?'<b>'+esc(whoLong())+'</b>':'noch nicht gewählt')+'</p><div class="row"><button class="btn small ghost" type="button" data-whoreset>Gruppe abmelden (Spielstand auf diesem Gerät löschen)</button></div>'+'</section><section><h3>Einstellungen (nur auf diesem Gerät)</h3>'+tog('showSol','Lösungen bei Aufgaben und Arbeitsblättern anzeigen')+tog('markHs','Klickflächen in der Höhle markieren')+tog('seq','Sperren: Höhlen nacheinander (Gitter), Station 1 zuerst, 9 nach 8. Aus = alles frei, z. B. wenn Gruppen parallel an verschiedenen Experimenten arbeiten')+tog('ftReq','Erklärungen in eigenen Worten vor dem Gitter verlangen')+tog('mmReq','Echter Versuch ist Pflicht: Auswertung und Aufgaben öffnen sich erst nach Partner-Check und 2 Kontrollfragen')+tog('mmLehrer','Dazu muss die Lehrkraft den Versuch mit dem Passwort bestätigen')+tog('noten','Notenspiegel nach der Abschlussprüfung zeigen')+tog('takt','Klassen-Takt: alle machen dieselbe Station, Start mit Freigabe-Wort, danach gemeinsame Sicherung')+'<p class="small"><b>Freigabe-Wörter:</b> '+ST.map((x,j)=>(j+1)+' '+TAKTW[x.id]).join(' · ')+'</p>'+'</section>';
  h+='<section><h3>Fortschritt</h3><table><thead><tr><th>Station</th><th>Status</th><th>Fehlversuche</th><th>Punkte</th><th></th></tr></thead><tbody>'+ST.map((s,i)=>{const p=SP(s.id);const err=Object.values(p.t).reduce((n,t)=>n+(t.tries||0),0)+(p.aw.tries||0);
   return '<tr><td>H'+(caveIdx(s.id)+1)+' · '+(i+1)+'. '+esc(s.name)+'</td><td>'+(p.solved?'<span class="okc">gelöst</span>':'offen'+(p.wbDone?' · Exp ✓':'')+(p.awDone?' · AB ✓':''))+(p.ft.done?' · ✍️ ✓':p.solved?' · ✍️ offen':'')+'</td><td>'+err+(p.tries?' (+'+p.tries+' Werkbank)':'')+'</td><td>'+stPts(s.id)+'</td><td><div class="row" style="margin:0">'+(p.solved?'':'<button class="btn small" type="button" data-tsolve="'+s.id+'">Als gelöst markieren</button>')+(p.ft.done?'':'<button class="btn small ghost" type="button" data-tft="'+s.id+'">Erklärung erfüllt</button>')+'<button class="btn small ghost" type="button" data-treset="'+s.id+'">Zurücksetzen</button></div></td></tr>'}).join('')+'</tbody></table>';
  h+='<p>Gitter: '+CAVES.map((c,i)=>'H'+(i+1)+' '+(gateOk(i)?'🔓':'🔒')).join(' · ')+' <button class="btn small ghost" type="button" data-tgate>Nächstes Gitter öffnen</button></p>';
@@ -1152,6 +1158,18 @@ $('ov').addEventListener('click',e=>{if(!e.target.closest('[data-mmlk]')||!cur)r
 function notenHTML(r){const my=GRADE.find(x=>r.pc>=x[0]);let h='<div class="info"><h3>Notenspiegel der Prüfung</h3><table class="ws noten"><thead><tr><th>Note</th><th>ab … %</th><th>richtige Antworten (von '+r.of+')</th></tr></thead><tbody>';
  GRADE.forEach((g,i)=>{const lo=Math.ceil(g[0]*r.of/100-1e-9),hi=i?Math.ceil(GRADE[i-1][0]*r.of/100-1e-9)-1:r.of;h+='<tr'+(g===my?' class="me"':'')+'><td><b>'+g[2]+'</b> '+esc(g[1])+'</td><td>'+(g[0]?g[0]+' %':'unter '+GRADE[i-1][0]+' %')+'</td><td>'+(lo<=hi?(lo===hi?lo:lo+' – '+hi):'–')+'</td></tr>'});
  return h+'</tbody></table><p class="small">Eure Zeile ist markiert.</p></div>'}
+
+/* ---------- Klassen-Takt: Freigabe-Wort, Phasen, gemeinsame Sicherung ---------- */
+function phaseHTML(s){if(!S.set.takt)return '';const p=SP(s.id);const ph=p.solved?2:(p.verm&&p.verm.saved?1:0);
+ const L=[['❓','Fragen klären','Lesen, Vermutung'],['🔧','Arbeitsphase','Versuch, Auswertung, Aufgaben'],['🤝','Gemeinsame Sicherung','mit der ganzen Klasse']];
+ return '<div class="phases">'+L.map((x,j)=>'<div class="ph'+(j===ph?' on':j<ph?' done':'')+'"><b>'+x[0]+' '+(j+1)+'. '+x[1]+'</b><span>'+x[2]+'</span></div>').join('<span class="pharr">→</span>')+'</div>'}
+function openRelease(s){const i=ST.indexOf(s)+1;show('<div class="sheet">'+head()+'<h2>⏳ Station '+i+': '+esc(s.name)+'</h2><p class="note">„Hier geht es gleich weiter – aber alle zusammen! Eure Lehrkraft startet die Station für die ganze Klasse und nennt euch das Freigabe-Wort.“ – Frau Funke</p><div class="info"><p><b>So arbeiten wir an jeder Station:</b></p><ol><li><b>❓ Fragen klären:</b> Lesen und eure Vermutung festhalten.</li><li><b>🔧 Arbeitsphase:</b> echter Versuch, Werkbank, Auswertung und Aufgaben.</li><li><b>🤝 Gemeinsame Sicherung:</b> Alle vergleichen ihre Ergebnisse mit der Klasse. Erst dann geht es zur nächsten Station.</li></ol></div><div class="row"><input id="relin" type="text" autocomplete="off" autocapitalize="characters" placeholder="Freigabe-Wort" style="font:18px system-ui;min-height:44px;padding:6px 10px;border-radius:10px;border:2px solid #a8895a;text-transform:uppercase"><button class="btn gold" type="button" data-rel="'+s.id+'">Station starten</button></div><div class="msg n" id="relmsg"></div><p class="small">Wartezeit nutzen: ✍️ Erklärungen in eigenen Worten, 📓 Merkheft, 📖 Fachbegriffe oder die Wahlstation Metall-Detektiv.</p></div>')}
+const normW=w=>String(w||'').toUpperCase().replace(/Ä/g,'AE').replace(/Ö/g,'OE').replace(/Ü/g,'UE').replace(/ß/g,'SS').replace(/[^A-Z]/g,'');
+$('ov').addEventListener('click',e=>{const b=e.target.closest('[data-rel]');if(!b)return;const s=byId(b.dataset.rel);
+ if(normW($('relin').value)===normW(TAKTW[s.id])){(S.prog.rel=S.prog.rel||{})[s.id]=true;save();drawScene();openSt(s.id,'lesen')}else{$('relmsg').textContent='Das Wort stimmt nicht. Wartet auf das Freigabe-Wort eurer Lehrkraft.'}});
+function sichHTML(s){if(!S.set.takt)return '';const p=SP(s.id),i=ST.indexOf(s);const nx=ST[i+1];const done=!!(p.sich);
+ return '<div class="sich"><h3>🤝 Gemeinsame Sicherung</h3><p>Wartet jetzt auf die Sicherung mit der ganzen Klasse. Bereitet vor:</p><ol><li>Euer Ergebnis in einem Satz (vergleicht es mit dem Merkheft-Eintrag oben).</li><li>Eine Frage oder Schwierigkeit, die ihr hattet.</li></ol><label class="opt"><input type="checkbox" data-sich="'+s.id+'"'+(done?' checked':'')+'><span><b>Gesichert:</b> Wir haben unser Ergebnis mit der Klasse verglichen und den Merkheft-Eintrag ins Heft übernommen.</span></label>'+(nx?'<p class="small">Danach startet eure Lehrkraft Station '+(i+2)+' für alle. Bis dahin: ✍️ In eigenen Worten erklären.</p>':'')+'</div>'}
+$('ov').addEventListener('change',e=>{const t=e.target;if(t.matches&&t.matches('[data-sich]')){SP(t.dataset.sich).sich=t.checked;save()}});
 }
 
 </script>
