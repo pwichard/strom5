@@ -272,36 +272,36 @@ const PLAN_SVG=planSVG();
 /* ---------- Stationen ---------- */
 /* need: Werkbank-Ziele (Liste von Merkmalen, die gefunden werden müssen) */
 const ST=[
-{id:'s1',name:'Die Ersatz-Taschenlampe',title:'Licht aus dem Rucksack',
- note:'„Mist! Meine Taschenlampe brauche ich, um zum Ausgang zu kommen und Hilfe zu holen. Aber in meinem Rucksack ist alles, was ihr für eine eigene Taschenlampe braucht: Batterien, ein Lämpchen, Kabel und eine Papprolle. Baut euch eine Ersatz-Taschenlampe!“ – Frau Funke',
- lesen:'<h3>Ein Stromkreis</h3><p>Eine Lampe leuchtet nur, wenn der elektrische Strom einen <b>geschlossenen Stromkreis</b> durchfließen kann. Dazu braucht man:</p><ul><li>eine <b>elektrische Quelle</b> (Spannungsquelle), zum Beispiel eine Batterie. Sie hat einen <b>Pluspol (+)</b> und einen <b>Minuspol (–)</b>.</li><li>einen <b>Verbraucher</b> (elektrisches Gerät), zum Beispiel eine Lampe,</li><li><b>Leitungen</b>, die alles lückenlos verbinden – vom Minuspol durch die Lampe zurück zum Pluspol.</li></ul><p><b>Stromrichtung:</b> Wir sagen: Der Strom fließt <b>vom Minuspol zum Pluspol</b>. Das ist die physikalische Stromrichtung: So wandern die Elektronen im Draht. (In manchen Büchern und Schaltplänen findet ihr die ältere „technische Stromrichtung“ von Plus nach Minus.)</p><h3>Simulation: So fließt der Strom</h3><div class="fig">'+SIM_SVG+'</div><p>Ist irgendwo eine Lücke, ist der Stromkreis <b>offen</b>. Dann fließt kein Strom und die Lampe bleibt dunkel.</p><p>In einer Glühlampe ist ein ganz dünner <b>Glühdraht</b>. Ist er durchgebrannt, ist der Stromkreis unterbrochen.</p>',
- mit:'<p><b>Baut eure Ersatz-Taschenlampe:</b></p><ol><li>Legt die <b>zwei Batterien</b> in den Halter: Plus der einen an Minus der anderen.</li><li>Dreht das <b>Lämpchen</b> in die Fassung.</li><li>Verbindet mit zwei Kabeln: <b>Minuspol → Fassung</b> und <b>Fassung → Pluspol</b>. Leuchtet es?</li><li><b>Fahrt mit dem Finger den Weg des Stroms entlang:</b> vom Minuspol durch das Kabel, durch das Lämpchen, durch das zweite Kabel zum Pluspol. Gibt es eine Lücke?</li><li><b>Ausschalten:</b> Löst eine Klemme. Was passiert? Klemmt sie wieder an.</li><li>Steckt alles in die <b>Papprolle</b> und klebt es fest. Fertig ist eure Taschenlampe!</li></ol>',
- safe:'Nur die Batterien aus dem Rucksack benutzen, niemals die Steckdose! Plus- und Minuspol nie direkt mit einem Kabel verbinden (Kurzschluss): Das Kabel wird heiß. Das Lämpchen wird warm, nicht anfassen, solange es leuchtet.',
- photo:'Foto: selbst gebaute Ersatz-Taschenlampe',
- wb:{type:'build',title:'Werkbank: Ersatz-Taschenlampe',intro:'Stellt ein, wie ihr Batterien und Kabel verbindet, dann „Testen“. Bringt das Lämpchen hell zum Leuchten und schaltet es danach richtig aus.',
-  sel:[{l:'Die zwei Batterien …',o:['hintereinander: Plus an Minus','eine verkehrt herum: Plus an Plus','nur eine Batterie im Halter']},
-   {l:'Die Kabel …',o:['Minuspol → Lämpchen → Pluspol','beide Kabel am Pluspol','nur ein Kabel angeschlossen']},
-   {l:'Die Klemme am Pluspol ist …',o:['fest angeklemmt','gelöst']}],
-  ev:function(s){const b=s[0],k=s[1],c=s[2];
-   if(k===2)return {lamp:'off',txt:'Dunkel. Mit nur einem Kabel gibt es keinen Rückweg zur Batterie. Der Stromkreis ist offen.'};
-   if(k===1)return {lamp:'off',txt:'Dunkel. Beide Kabel hängen am Pluspol, die Verbindung zum Minuspol fehlt. Der Stromkreis ist nicht geschlossen.'};
-   if(c===1)return {lamp:'off',tag:'aus',txt:'Aus! Die Klemme ist gelöst, im Stromkreis ist eine Lücke. So schaltet ihr eure Taschenlampe aus.'};
-   if(b===1)return {lamp:'off',txt:'Dunkel. Eine Batterie liegt verkehrt herum. Die beiden Batterien arbeiten gegeneinander. Dreht sie um: Plus an Minus.'};
-   if(b===2)return {lamp:'dim',tag:'schwach',txt:'Das Lämpchen glimmt nur schwach. Eine Batterie allein (1,5 V) ist zu schwach. Legt die zweite dazu.'};
-   return {lamp:'on',tag:'hell',txt:'Es leuchtet hell! Der Stromkreis ist geschlossen: Die Elektronen fließen vom Minuspol durch das Lämpchen zum Pluspol.'}},
-  need:['hell','aus'],done:'Eure Ersatz-Taschenlampe leuchtet, und ihr könnt sie ein- und ausschalten! Jetzt könnt ihr in der Tropfsteinhalle etwas sehen.'},
+{id:'s1',name:'Licht aus dem Rucksack',title:'Probiert aus!',explore:true,
+ note:'„Mist! Meine Taschenlampe brauche ich, um zum Ausgang zu kommen und Hilfe zu holen. In meinem Rucksack ist ein ziemliches Durcheinander: eine Batterie, ein Lämpchen, Kabel, Alufolie, Büroklammern, ein Löffel, Wolle, ein Gummiband, ein Holzstäbchen … Probiert aus, wie ihr damit Licht macht!“ – Frau Funke',
+ lesen:'<p><b>Was haben alle eure Aufbauten gemeinsam, bei denen das Lämpchen geleuchtet hat?</b> Das ist das allgemeine Gesetz dahinter:</p><h3>Ein Stromkreis</h3><p>Eine Lampe leuchtet nur, wenn der elektrische Strom einen <b>geschlossenen Stromkreis</b> durchfließen kann. Dazu braucht man:</p><ul><li>eine <b>elektrische Quelle</b> (Spannungsquelle), zum Beispiel eine Batterie. Sie hat einen <b>Pluspol (+)</b> und einen <b>Minuspol (–)</b>.</li><li>einen <b>Verbraucher</b> (elektrisches Gerät), zum Beispiel eine Lampe,</li><li><b>Leitungen</b>, die alles lückenlos verbinden – vom Minuspol durch die Lampe zurück zum Pluspol.</li></ul><p><b>Stromrichtung:</b> Wir sagen: Der Strom fließt <b>vom Minuspol zum Pluspol</b>. Das ist die physikalische Stromrichtung: So wandern die Elektronen im Draht. (In manchen Büchern und Schaltplänen findet ihr die ältere „technische Stromrichtung“ von Plus nach Minus.)</p><h3>Simulation: So fließt der Strom</h3><div class="fig">'+SIM_SVG+'</div><p>Ist irgendwo eine Lücke, ist der Stromkreis <b>offen</b>. Dann fließt kein Strom und die Lampe bleibt dunkel.</p><p>In einer Glühlampe ist ein ganz dünner <b>Glühdraht</b>. Ist er durchgebrannt, ist der Stromkreis unterbrochen.</p>',
+ mit:'<p><b>Probiert aus!</b> Bringt das Lämpchen mit Sachen aus dem Rucksack zum Leuchten. Es gibt keine Anleitung, ihr dürft alles ausprobieren, nur keinen Kurzschluss.</p><ol><li>Baut aus Batterie, Lämpchen in der Fassung und zwei „Leitungen“ einen Aufbau. Leuchtet es?</li><li>Tauscht die Leitungen aus: Alufolie, Büroklammerkette, Löffel, Wolle, Gummiband, Holz. Probiert möglichst viele verschiedene Sachen.</li><li>Notiert in der Tabelle (③ Auswertung): Was hat geklappt, was nicht?</li><li>Wenn es leuchtet: Fahrt mit dem Finger den ganzen Weg ab, von der Batterie durch das Lämpchen zurück zur Batterie.</li><li><b>Vergleicht:</b> Was haben alle Aufbauten gemeinsam, bei denen es leuchtet? Was fehlt, wenn es dunkel bleibt?</li></ol><p>Danach erfahrt ihr im Reiter <b>② Wissen</b>, welches Gesetz dahintersteckt.</p>',
+ safe:'Nur die Batterie aus dem Rucksack benutzen, niemals die Steckdose! Nie eine Leitung direkt vom Minuspol zum Pluspol legen (Kurzschluss): Besonders Alufolie und Büroklammern werden dann sofort heiß. Das Lämpchen bleibt immer im Kreis. Wird etwas warm: sofort eine Leitung wegnehmen.',
+ photo:'Foto: Rucksack-Material zum Ausprobieren',
+ wb:{type:'build',title:'Werkbank: Probiert aus!',intro:'Wählt zwei Leitungen und wie ihr verbindet, dann „Testen“. Findet drei verschiedene Aufbauten, bei denen es leuchtet, und einen, bei dem der Stromkreis offen ist.',
+  lab:['Kabel','Alufolie','Klammern','Löffel','Wolle','Gummi','Holz'],
+  sel:[{l:'Erste Leitung aus …',o:['Kabel','Alufolienstreifen','Büroklammerkette','Metalllöffel','Wollfaden','Gummiband','Holzstäbchen']},
+   {l:'Zweite Leitung aus …',o:['Kabel','Alufolienstreifen','Büroklammerkette','Metalllöffel','Wollfaden','Gummiband','Holzstäbchen']},
+   {l:'So verbunden:',o:['Minuspol → Leitung → Lämpchen → Leitung → Pluspol','beide Leitungen am Pluspol','Lämpchen nur an einer Leitung','eine Leitung direkt vom Minus- zum Pluspol']}],
+  ev:function(s){const N=['Kabel','Alufolie','Büroklammerkette','Löffel','Wollfaden','Gummiband','Holzstäbchen'],a=s[0],b=s[1],v=s[2],ok=x=>x<4;
+   if(v===3)return ok(a)?{lamp:'off',tag:'kurz',txt:'Kurzschluss! Der Strom nimmt die Abkürzung direkt vom Minus- zum Pluspol, am Lämpchen vorbei. '+N[a]+' wird heiß, das Lämpchen bleibt dunkel. Sofort wegnehmen! (Im echten Versuch nie machen.)'}:{lamp:'off',txt:'Nichts passiert: '+N[a]+' leitet nicht. Zum Glück, sonst wäre das ein Kurzschluss gewesen.'};
+   if(v===1)return {lamp:'off',tag:'offen',txt:'Dunkel. Beide Leitungen hängen am Pluspol. Der Weg zurück zum Minuspol fehlt: Der Stromkreis ist offen.'};
+   if(v===2)return {lamp:'off',tag:'offen',txt:'Dunkel. Das Lämpchen hängt nur an einer Leitung. Es gibt eine Lücke: Der Stromkreis ist offen.'};
+   if(!ok(a)||!ok(b)){const x=!ok(a)?N[a]:N[b];return {lamp:'off',tag:'offen',txt:'Dunkel. '+x+' lässt den Strom nicht durch. An dieser Stelle hat der Weg eine Lücke: Der Stromkreis ist offen.'}}
+   const t=[a,b].sort().join('');return {lamp:'on',tag:'ok-'+t,txt:'Es leuchtet! Mit '+N[a]+' und '+N[b]+' gibt es einen geschlossenen Weg: vom Minuspol durch das Lämpchen zum Pluspol.'}},
+  need:['ok-*3','offen'],done:'Super, ihr habt Licht und drei Aufbauten gefunden, die funktionieren! Jetzt kommt das Wichtigste: Was haben sie gemeinsam? Schaut in ② Wissen.'},
  tasks:[
+  {t:'mc',q:'Was hatten alle eure Aufbauten gemeinsam, bei denen das Lämpchen leuchtete?',o:['Ein geschlossener Weg aus leitenden Sachen vom Minuspol durch das Lämpchen zum Pluspol','Sie waren alle aus Kabeln','Das Lämpchen war ganz oben'],a:0},
   {t:'mc',q:'Was braucht man mindestens für einen Stromkreis?',o:['Eine elektrische Quelle, einen Verbraucher und Leitungen','Nur eine Batterie','Eine Lampe und einen Schalter'],a:0},
-  {t:'mc',q:'Wann leuchtet die Lampe?',o:['Wenn der Stromkreis offen ist','Wenn der Stromkreis geschlossen ist','Wenn die Batterie verkehrt herum liegt'],a:1},
-  {t:'mc',q:'In welche Richtung fließt der Strom in eurer Taschenlampe?',o:['Vom Minuspol durch das Lämpchen zum Pluspol','Vom Pluspol direkt zum Minuspol, am Lämpchen vorbei','Er bleibt im Lämpchen stehen'],a:0},
-  {t:'mc',q:'Ihr löst eine Klemme. Warum geht das Lämpchen aus?',o:['Der Stromkreis hat eine Lücke, er ist offen.','Die Batterie ist sofort leer.','Das Lämpchen ist kaputt.'],a:0},
-  {t:'mc',q:'Eine Batterie liegt verkehrt herum im Halter. Was passiert?',o:['Das Lämpchen bleibt dunkel, die Batterien arbeiten gegeneinander.','Es leuchtet doppelt so hell.','Nichts ändert sich.'],a:0},
-  {t:'match',q:'Welcher Teil des Stromkreises ist das?',items:['Batterien','Lämpchen','Kabel'],o:['elektrische Quelle','Verbraucher','Leitung'],a:[0,1,2]}],
+  {t:'mc',q:'Warum blieb das Lämpchen mit dem Wollfaden dunkel?',o:['Wolle lässt den Strom nicht durch: Der Stromkreis hat eine Lücke.','Die Batterie war leer.','Der Wollfaden war zu lang.'],a:0},
+  {t:'mc',q:'In welche Richtung fließt der Strom?',o:['Vom Minuspol durch das Lämpchen zum Pluspol','Vom Pluspol direkt zum Minuspol, am Lämpchen vorbei','Er bleibt im Lämpchen stehen'],a:0},
+  {t:'mc',q:'Wann leuchtet die Lampe?',o:['Wenn der Stromkreis offen ist','Wenn der Stromkreis geschlossen ist','Wenn beide Leitungen am Pluspol hängen'],a:1},
+  {t:'match',q:'Welcher Teil des Stromkreises ist das?',items:['Batterie','Lämpchen','Alufolienstreifen'],o:['elektrische Quelle','Verbraucher','Leitung'],a:[0,1,2]}],
  hints:['Der Strom braucht einen lückenlosen Weg vom Minuspol zum Pluspol.','Eine Lücke im Weg nennt man „offener Stromkreis“.'],
  merk:'<b>Stromkreis:</b> Eine Lampe leuchtet nur in einem geschlossenen Stromkreis. Er besteht aus einer elektrischen Quelle (z. B. Batterie mit Plus- und Minuspol), einem Verbraucher (z. B. Lampe) und Leitungen. Ist der Kreis irgendwo unterbrochen (offen), fließt kein Strom.',
  fb:[['Stromkreis','lückenloser Weg für den Strom von einem Pol der Quelle durch den Verbraucher zurück zum anderen Pol'],['elektrische Quelle','liefert den Strom, z. B. Batterie; hat Pluspol und Minuspol'],['Stromrichtung','Der Strom fließt vom Minuspol durch den Verbraucher zum Pluspol (physikalische Stromrichtung).'],['Verbraucher','Gerät, das mit Strom arbeitet, z. B. Lampe, Motor'],['geschlossener / offener Stromkreis','geschlossen: Strom fließt; offen: irgendwo ist eine Lücke, kein Strom'],['Glühdraht','sehr dünner Draht in der Glühlampe, der hell glüht']],
- ft:{q:'Erklärt in eigenen Worten: Wie habt ihr eure Ersatz-Taschenlampe gebaut, welchen Weg nimmt der Strom, und wie schaltet ihr sie aus?',keys:[['geschlossen',/geschlossen|lückenlos|ohne lücke/i],['Minuspol / Pluspol',/plus|minus|pol/i],['Lücke / offen / Klemme lösen',/lücke|offen|lös|unterbr/i]],muster:'Wir haben zwei Batterien hintereinander in den Halter gelegt, Plus an Minus. Ein Kabel geht vom Minuspol zur Fassung, ein zweites von der Fassung zum Pluspol. Der Strom fließt vom Minuspol durch das Lämpchen zum Pluspol. Der Stromkreis ist geschlossen, darum leuchtet das Lämpchen. Lösen wir eine Klemme, ist eine Lücke im Stromkreis: Er ist offen und das Lämpchen geht aus.'},
- mat:['2 Mignonzellen 1,5 V mit Batteriehalter','Glühlämpchen 3,5–4 V in Fassung','2 Kabel mit Krokodilklemmen','1 Papprolle (Klopapierrolle), Klebeband']},
+ ft:{q:'Formuliert eure Regel: Was muss bei jedem Aufbau stimmen, damit das Lämpchen leuchtet? Und warum blieb es manchmal dunkel?',keys:[['geschlossen',/geschlossen|lückenlos|ohne lücke|kreis/i],['Minuspol / Pluspol',/plus|minus|pol/i],['Lücke / offen / leitet nicht',/lücke|offen|leitet nicht|nicht durch|unterbr/i]],muster:'Das Lämpchen leuchtet nur, wenn es einen geschlossenen Weg gibt: vom Minuspol der Batterie durch eine Leitung zum Lämpchen und durch eine zweite Leitung zurück zum Pluspol. Kabel, Alufolie, Büroklammern und der Löffel lassen den Strom durch. Mit Wolle, Gummi oder Holz hatte der Weg eine Lücke: Der Stromkreis war offen und das Lämpchen blieb dunkel.'},
+ mat:['Flachbatterie 4,5 V','Glühlämpchen in Fassung','2 Kabel mit Krokodilklemmen','Alufolienstreifen, Büroklammern, Metalllöffel','Wollfaden, Gummiband, Holzstäbchen']},
 {id:'s2',name:'Notlicht aus dem Rucksack',title:'Die Notlampe',
  note:'„Im Rucksack sind eine Flachbatterie, ein Lämpchen und zwei Kabel. Aber wo genau muss das Kabel ans Lämpchen? Probiert es aus!“',
  lesen:'<h3>Die Glühlampe von innen</h3><p>Ein Glühlämpchen hat <b>zwei Anschlüsse</b>: das <b>Gewinde</b> an der Seite und den <b>Fußkontakt</b> unten. Der Glühdraht verbindet beide. Damit Strom durch den Glühdraht fließt, muss <b>ein</b> Anschluss mit dem Pluspol und der <b>andere</b> mit dem Minuspol verbunden sein.</p><h3>Kurzschluss</h3><p>Verbindet man Plus- und Minuspol <b>direkt</b> mit einem Draht, fließt der Strom am Lämpchen vorbei. Das ist ein <b>Kurzschluss</b>: Der Draht wird heiß und die Batterie ist schnell leer. Bei einer Steckdose wäre das lebensgefährlich!</p><h3>Schaltzeichen und Schaltplan</h3><p>Physikerinnen und Physiker zeichnen Stromkreise nicht als Bild, sondern als <b>Schaltplan</b> mit <b>Schaltzeichen</b>. So versteht ihn jeder auf der Welt, und er geht schnell zu zeichnen.</p><div class="fig">'+SYMB_TAB+'</div><p><b>Achtung beim Batterie-Zeichen:</b> Die <b>lange, dünne</b> Linie ist der <b>Pluspol</b>, die <b>kurze, dicke</b> Linie der <b>Minuspol</b>.</p><h3>So zeichnet ihr einen Schaltplan</h3><ol><li>Bleistift und <b>Lineal</b> nehmen.</li><li>Leitungen als <b>gerade Linien</b> zeichnen, Ecken im rechten Winkel. Der Plan ist meist ein Rechteck.</li><li>Die Schaltzeichen <b>in</b> die Leitung setzen, nicht in die Ecken.</li><li>Der Kreis muss <b>geschlossen</b> sein: Fahrt mit dem Finger einmal ganz herum.</li></ol><p><b>Übung:</b> Welches Zeichen ist A, B, C, D?</p><div class="fig">'+SYMB_SVG+'</div>',
@@ -519,7 +519,7 @@ const BGS={"h2": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/6xaJSlACEQA
 /* bg: Schlüssel in BGS (eigene Bilder je Höhle, sonst das gemeinsame Bild) */
 const CAVES=[
  {id:'h1',name:'Höhle 1: Die Tropfsteinhalle',short:'Tropfsteinhalle',goal:'Licht machen',st:['s1','s2','s3'],ar:16/9,
-  intro:'Ihr seid in der Tropfsteinhalle. Hier ist es stockdunkel. Baut eine Ersatz-Taschenlampe, eine Notlampe und findet heraus, was den Strom leitet. Dann öffnet sich das erste Gitter. Insgesamt führt der Weg durch vier Höhlen.',
+  intro:'Ihr seid in der Tropfsteinhalle. Hier ist es stockdunkel. Macht Licht mit dem Rucksack, baut eine Notlampe und findet heraus, was den Strom leitet. Dann öffnet sich das erste Gitter. Insgesamt führt der Weg durch vier Höhlen.',
   hs:[{id:'s1',name:'Taschenlampe',x:11,y:82,w:14,h:13},{id:'s2',name:'Felsnische mit Lämpchen',x:4,y:52,w:16,h:14},{id:'s3',name:'Prüfplatz',x:20.5,y:32,w:21.5,h:9},{id:'bag',name:'Rucksack',x:36,y:59,w:10,h:20},{id:'metall',name:'Wahlstation: Metall-Detektiv',x:47,y:75,w:19,h:15},{id:'gate',name:'Gitter 1',x:89.5,y:42,w:10,h:24}],
   gate:[{t:'mc',q:'Die Notlampe leuchtet nur, wenn …',o:['der Stromkreis geschlossen ist: vom Minuspol durch das Lämpchen zurück zum Pluspol.','beide Leitungen am Pluspol hängen.','das Lämpchen direkt auf der Batterie liegt, egal wie.'],a:0},
    {t:'mc',q:'Mit welchem Gegenstand aus dem Rucksack könnt ihr eine Leitung verlängern?',o:['Gummiband','Alufolienstreifen','Holzstäbchen'],a:1}]},
@@ -577,12 +577,12 @@ ST.push({id:'s9',name:'Der Sicherungskasten',title:'Der alte Technikraum',
 /* Tabellenzellen: '...' fester Text | {o:[..],a:i} bewertet | {o:[..]} frei wählbar | {v:1,o:[..]} Vermutung (im Reiter Experiment) | {txt:1} Freitext | {num:1} Messwert */
 const JN=['ja','nein'];
 const WS={
- s1:{verm:{q:'Wie müsst ihr Batterien, Lämpchen und Kabel verbinden, damit es leuchtet? Zeichnet eure Idee und beschreibt sie.'},
-  tab:{title:'Versuchsprotokoll: Ersatz-Taschenlampe',cols:['So aufgebaut','Lämpchen …','Warum?'],
-   rows:[['2 Batterien Plus an Minus, Kabel Minus → Lämpchen → Plus',{o:['leuchtet hell','leuchtet schwach','bleibt dunkel'],a:0},{txt:1}],['nur 1 Batterie',{o:['leuchtet hell','leuchtet schwach','bleibt dunkel'],a:1},{txt:1}],['1 Batterie verkehrt herum',{o:['leuchtet hell','leuchtet schwach','bleibt dunkel'],a:2},{txt:1}],['eine Klemme gelöst',{o:['leuchtet hell','leuchtet schwach','bleibt dunkel'],a:2},{txt:1}]]},
+ s1:{verm:{q:'Mit welchen Sachen aus dem Rucksack könnte das Lämpchen leuchten? Schreibt eure Vermutung auf.'},
+  tab:{title:'Versuchsprotokoll: Probiert aus!',cols:['Leitung aus …','Lämpchen …','Was war anders?'],
+   rows:[['Kabel + Kabel',{o:['leuchtet','bleibt dunkel'],a:0},{txt:1}],['Alufolienstreifen',{o:['leuchtet','bleibt dunkel'],a:0},{txt:1}],['Büroklammerkette',{o:['leuchtet','bleibt dunkel'],a:0},{txt:1}],['Metalllöffel',{o:['leuchtet','bleibt dunkel'],a:0},{txt:1}],['Wollfaden',{o:['leuchtet','bleibt dunkel'],a:1},{txt:1}],['Gummiband',{o:['leuchtet','bleibt dunkel'],a:1},{txt:1}],['Holzstäbchen',{o:['leuchtet','bleibt dunkel'],a:1},{txt:1}],['Lämpchen nur an einer Leitung',{o:['leuchtet','bleibt dunkel'],a:1},{txt:1}]]},
   lue:{text:'Der Strom fließt vom {0} der Batterie durch das Lämpchen zurück zum {1}. Die Lampe leuchtet nur, wenn der Stromkreis {2} ist. Ein gerissener Glühdraht {3} den Stromkreis.',
    o:[['Pluspol','Minuspol','Schalter'],['Pluspol','Minuspol','Glas'],['geschlossen','offen'],['schließt','unterbricht']],a:[1,0,0,1]},
-  heft:['Überschrift: „Der elektrische Stromkreis“','Skizziert eure Ersatz-Taschenlampe und zeichnet den Weg des Stroms mit roten Pfeilen ein: vom Minuspol durch das Lämpchen zum Pluspol.','Übertragt die Tabelle und den Lückentext ins Heft.']},
+  heft:['Überschrift: „Der elektrische Stromkreis“','Skizziert einen Aufbau, der geleuchtet hat, und zeichnet den Weg des Stroms mit roten Pfeilen ein: vom Minuspol durch das Lämpchen zum Pluspol.','Schreibt eure Regel als Merksatz: „Das Lämpchen leuchtet nur, wenn …“','Übertragt die Tabelle und den Lückentext ins Heft.']},
  s2:{verm:{q:'Bei welchem Anschluss wird das Lämpchen leuchten? Kreuzt eure Vermutung an.',multi:['Gewinde und Fußkontakt','beide Kabel ans Gewinde','beide Kabel an den Fußkontakt','in der Fassung an beide Schrauben','in der Fassung, Kabel an der Batterie vertauscht']},
   tab:{title:'Versuchsprotokoll: Notlampe',cols:['So angeschlossen','Vermutung','Lämpchen leuchtet?'],
    rows:[['Gewinde und Fußkontakt',{vm:0},{o:JN,a:0}],['beide Kabel ans Gewinde',{vm:1},{o:JN,a:1}],['beide Kabel an den Fußkontakt',{vm:2},{o:JN,a:1}],['in der Fassung an beide Schrauben',{vm:3},{o:JN,a:0}],['Kabel an der Batterie vertauscht',{vm:4},{o:JN,a:0}]]},
@@ -680,7 +680,7 @@ const KOMP=[
 
 /* ---------- Material pro Schülerpaar (pp) und nur für die Lehrkraft (lk) ---------- */
 const MATP={
- s1:{pp:['2 Mignonzellen 1,5 V mit Batteriehalter','1 Glühlämpchen 3,5–4 V in Fassung','2 Kabel mit Krokodilklemmen','1 Papprolle (Klopapierrolle), Klebeband'],lk:['vorab Papprollen sammeln (oder Toilettenpapierrollen mitbringen lassen)']},
+ s1:{pp:['1 Flachbatterie 4,5 V','1 Glühlämpchen 3,5–4 V in Fassung','2 Kabel mit Krokodilklemmen','2 Alufolienstreifen (ca. 15 × 1 cm), 6 Büroklammern, 1 Metalllöffel','1 Wollfaden, 1 Gummiband, 1 Holzstäbchen'],lk:['je Gruppe eine „Rucksack-Tüte“ mit allen Sachen packen']},
  s2:{pp:['1 Flachbatterie 4,5 V','1 Glühlämpchen 3,5–4 V in Fassung','2 Kabel mit Krokodilklemmen'],lk:[]},
  s3:{pp:['1 Flachbatterie 4,5 V','1 Glühlämpchen 3,5–4 V in Fassung','3 Kabel mit Krokodilklemmen','Prüfgegenstände: Büroklammer, Eisennagel, Münze, Alufolie, Bleistiftmine, Schokoladenpapier, Holzstäbchen, Plastiklöffel, Wollrest, Gummiband','20 cm Kupferlackdraht + Schmirgelpapier','1 Becher Leitungswasser'],lk:[]},
  s4:{pp:['1 Flachbatterie 4,5 V','1 Glühlämpchen 3,5–4 V in Fassung','2 Schalter oder Taster (oder selbst gebaut: Holzbrettchen, 4 Reißzwecken, 2 Büroklammern)','6 Kabel mit Krokodilklemmen bzw. Bausteine aus dem Experimentierkasten'],lk:[]},
@@ -790,8 +790,8 @@ const VOKM={
 /* Mitmachen Pflicht (Philipp 2026-12-15): Partner-Check, 2 Kontrollfragen zum echten Versuch, Lehrkraft bestätigt. [Frage, Optionen, richtige Nr.] */
 const MMCHECK=['Wir haben das Material geholt und den Versuch nach der Anleitung aufgebaut.','Wir haben den Versuch durchgeführt und genau beobachtet.','Wir haben die Sicherheitsregeln eingehalten, die Batterie abgeklemmt und das Material zurückgelegt.'];
 const MMQ={
- s1:[['Wie habt ihr eure Ersatz-Taschenlampe ausgeschaltet?',['Eine Klemme gelöst: Der Stromkreis ist offen.','Die Papprolle abgenommen.','Das Lämpchen festgehalten.'],0],
-     ['Wie lagen eure zwei Batterien im Halter richtig?',['Hintereinander: Pluspol der einen an den Minuspol der anderen.','Beide Pluspole zeigen zueinander.','Das ist egal, sie passen immer.'],0]],
+ s1:[['Was hatten alle eure Aufbauten gemeinsam, bei denen es leuchtete?',['Ein geschlossener Weg vom Minuspol durch das Lämpchen zum Pluspol.','Alle waren aus Kabeln.','Das Lämpchen lag oben.'],0],
+     ['Was passierte mit dem Wollfaden als Leitung?',['Das Lämpchen blieb dunkel.','Es leuchtete hell.','Es leuchtete schwach.'],0]],
  s2:[['Wo musstet ihr die Kabel ohne Fassung am Lämpchen anschließen?',['Eines am Gewinde, eines am Fußkontakt.','Beide am Gewinde.','Beide am Glas.'],0],
      ['An wie vielen Stellen schließt man das Lämpchen in der Fassung an?',['An 2 Stellen','An 1 Stelle','An 3 Stellen'],0]],
  s3:[['Was passierte beim Kupferlackdraht?',['Mit Lack blieb das Lämpchen dunkel, an der abgeschabten Stelle leuchtete es.','Es leuchtete immer.','Es blieb immer dunkel.'],0],
@@ -897,7 +897,7 @@ $('scene').addEventListener('click',e=>{const b=e.target.closest('[data-hs]');if
  if(EXTRA[id])return openExtra(id); if(id==='bag')return openBag();if(id==='gate')return openGate(S.prog.cave);const s=byId(id);
  if(!locked0(s)&&locked(s))return openRelease(s);
  if(locked(s)){b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');return openMsg(s.name,lockMsg(s))}
- openSt(id,solved(id)&&!ftDone(id)?'ft':'lesen')});
+ openSt(id,solved(id)&&!ftDone(id)?'ft':undefined)});
 
 /* ---------- Overlay ---------- */
 function show(html){$('box').innerHTML=html;$('ov').classList.add('on');$('ov').scrollTop=0}
@@ -907,20 +907,20 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('ov').classList.c
 function openMsg(t,m){show('<div class="sheet">'+head()+'<h2>'+esc(t)+'</h2><p>'+esc(m)+'</p></div>')}
 
 /* ---------- Station ---------- */
-function openSt(id,tb){cur=id;tab=tb||'lesen';renderSt()}
+function openSt(id,tb){cur=id;const s0=byId(id);tab=tb||(s0&&s0.explore&&!SP(id).wbDone?'mit':'lesen');renderSt()}
 const tasksDone=s=>s.tasks.every((t,k)=>SP(s.id).t[k]&&SP(s.id).t[k].ok);
 function renderSt(){drawScene();const s=byId(cur),p=SP(cur),i=ST.indexOf(s)+1;
- const lk=mmOk(s)?'':' 🔒';const tabs=[['lesen','① Lesen',false],['mit','② Experiment',p.wbDone&&mmOk(s)],['aw','③ Auswertung'+lk,p.awDone],['auf','④ Aufgaben'+lk,tasksDone(s)]];
+ const lk=mmOk(s)?'':' 🔒';const tabs=s.explore?[['mit','① Ausprobieren',p.wbDone&&mmOk(s)],['lesen','② Wissen'+(p.wbDone?'':' 🔒'),false]]:[['lesen','① Lesen',false],['mit','② Experiment',p.wbDone&&mmOk(s)]];tabs.push(['aw','③ Auswertung'+lk,p.awDone],['auf','④ Aufgaben'+lk,tasksDone(s)]);
  if(p.solved)tabs.push(['ft','⑤ ✍️ In eigenen Worten',p.ft.done]);
  let h='<div class="sheet">'+head('<span class="pts">'+stPts(cur)+' Punkte</span>')+'<p class="small" style="margin:0">'+esc(CAVES[caveIdx(cur)].name)+'</p><h2>Station '+i+': '+esc(s.name)+'</h2>'+phaseHTML(s)+'<p class="note">'+esc(s.note)+'</p>';
  h+='<div class="tabs" role="tablist">'+tabs.map(t=>'<button class="tab'+(tab===t[0]?' on':'')+'" type="button" role="tab" aria-selected="'+(tab===t[0])+'" data-tab="'+t[0]+'">'+t[1]+(t[2]?'<span class="ck">✓</span>':'')+'</button>').join('')+'</div>';
- if(tab==='lesen')h+='<div class="info">'+s.lesen+'</div>'+bookHTML(s)+'<div class="row"><button class="btn" type="button" data-tab="mit">Weiter: ② Experiment →</button></div>';
+ if(tab==='lesen'){if(s.explore&&!p.wbDone)h+='<div class="hint">🔒 Erst ausprobieren! Im Reiter ① Ausprobieren baut ihr selbst Stromkreise. Wenn ihr drei Aufbauten gefunden habt, die leuchten, erfahrt ihr hier, welches Gesetz dahintersteckt.</div><div class="row"><button class="btn" type="button" data-tab="mit">① Ausprobieren</button></div>';else h+='<div class="info">'+s.lesen+'</div>'+bookHTML(s)+(s.explore?'<div class="row"><button class="btn" type="button" data-tab="aw">Weiter: ③ Auswertung →</button></div>':'<div class="row"><button class="btn" type="button" data-tab="mit">Weiter: ② Experiment →</button></div>');}
  if(tab==='mit')h+=expHTML(s);
  if(tab==='aw')h+=awHTML(s);
  if(tab==='auf'&&!mmOk(s))h+=mmLockHTML();else if(tab==='auf')h+=s.tasks.map((t,k)=>taskHTML(t,k,p.t[k]||{},'st')).join('')+solvedBox(s);
  if(tab==='ft')h+=ftHTML(s);
  show(h+'</div>');}
-function missing(s){const p=SP(s.id),m=[];if(!p.wbDone)m.push(['mit','② Experiment']);if(!p.awDone)m.push(['aw','③ Auswertung']);if(!tasksDone(s))m.push(['auf','④ Aufgaben']);return m}
+function missing(s){const p=SP(s.id),m=[];if(!p.wbDone)m.push(['mit',s.explore?'① Ausprobieren':'② Experiment']);if(!p.awDone)m.push(['aw','③ Auswertung']);if(!tasksDone(s))m.push(['auf','④ Aufgaben']);return m}
 function solvedBox(s){const p=SP(s.id);if(p.solved)return '<div class="merk"><h3>📓 Merkheft-Eintrag</h3><p>'+s.merk+'</p></div>'+sichHTML(s)+'<div class="okbox">Lichtpunkt '+(ST.indexOf(s)+1)+' leuchtet! Jetzt noch: ✍️ In eigenen Worten erklären.</div><div class="row"><button class="btn gold" type="button" data-tab="ft">✍️ Erklären</button></div>';
  const m=missing(s);if(m.length&&m.length<3)return '<div class="hint">Noch offen: '+m.map(x=>'<button class="btn small ghost" type="button" data-tab="'+x[0]+'">'+x[1]+'</button>').join(' ')+'</div>';return ''}
 function checkSolve(s){const p=SP(s.id);if(p.solved)return false;if(tasksDone(s)&&p.wbDone&&p.awDone){p.solved=true;save();return true}return false}
@@ -938,7 +938,7 @@ function expHTML(s){const p=SP(s.id),w=s.ws.verm,v=p.verm;let h='<div class="ste
  h+='<div class="step'+(v.saved?'':' dim')+'"><h3><span class="num">2</span> Durchführung</h3>'+(s.safe?'<div class="safe">⚠️ <b>Achtung, Sicherheit:</b> '+esc(s.safe)+'</div>':'')+'<div class="info">'+s.mit+'</div>'+(PHOTOS[s.id]?'<div class="photo"><img src="'+PHOTOS[s.id]+'" alt="'+esc(s.photo||'Versuchsaufbau')+'"></div>':'')+'</div>';
  h+=mmHTML(s);
  h+='<div class="step'+(v.saved?'':' dim')+'"><h3><span class="num">'+(S.set.mmReq?4:3)+'</span> Werkbank</h3>'+(v.saved?wbHTML(s):'<p class="small">Die Werkbank öffnet sich, sobald ihr eure Vermutung festgehalten habt.</p>')+'</div>';
- if(p.wbDone&&mmOk(s))h+='<div class="row"><button class="btn" type="button" data-tab="aw">Weiter: ③ Auswertung →</button></div>';else if(p.wbDone)h+='<div class="hint">Werkbank erledigt. Jetzt noch Schritt 3: den echten Versuch abschließen.</div>';
+ if(p.wbDone&&mmOk(s))h+=s.explore?'<div class="row"><button class="btn" type="button" data-tab="lesen">Weiter: ② Wissen →</button></div>':'<div class="row"><button class="btn" type="button" data-tab="aw">Weiter: ③ Auswertung →</button></div>';else if(p.wbDone)h+='<div class="hint">Werkbank erledigt. Jetzt noch Schritt 3: den echten Versuch abschließen.</div>';
  return h}
 
 /* ---------- Auswertung (Arbeitsblatt) ---------- */
@@ -1012,7 +1012,7 @@ function wbHTML(s){const w=s.wb,p=SP(s.id);let h='<div class="wb" id="wb"><h3>�
   h+='<div class="found">'+(all?'Getestet':'Gefunden')+': <b>'+got+' / '+tot+'</b></div>'}
  if(w.type==='build'){const sel=p.sel||w.sel.map(()=>0);
   h+='<div class="grid"><div>'+w.sel.map((x,j)=>'<label>'+esc(x.l)+'<select data-bsel="'+j+'">'+x.o.map((o,m)=>'<option value="'+m+'"'+(sel[j]===m?' selected':'')+'>'+esc(o)+'</option>').join('')+'</select></label>').join('')+'<div class="row"><button class="btn gold" type="button" data-build>⚡ Testen</button></div></div>';
-  const r=last.r;h+='<div>'+(s.id!=='s8'?'<div class="fig">'+circuitSVG(r?r.lamp:'off',s.id==='s6'?(r?['Lämpchen','Stahlwolle','Alustreifen'][sel[1]]:''):(r?['Kabel','Alufolie','Klammern','Wolle','Gummi'][sel[0]]:'Leitung'))+'</div>':'')+'<div class="out" aria-live="polite">'+(r?esc(r.txt):'Noch nicht getestet.')+'</div></div></div>';
+  const r=last.r;h+='<div>'+(s.id!=='s8'?'<div class="fig">'+circuitSVG(r?r.lamp:'off',s.id==='s6'?(r?['Lämpchen','Stahlwolle','Alustreifen'][sel[1]]:''):(r?(w.lab||['Kabel','Alufolie','Klammern','Wolle','Gummi'])[sel[0]]:'Leitung'))+'</div>':'')+'<div class="out" aria-live="polite">'+(r?esc(r.txt):'Noch nicht getestet.')+'</div></div></div>';
   h+='<div class="found">Versuche: '+(p.tries||0)+' · Erfolgreiche Entdeckungen: <b>'+[...new Set(p.wb)].length+'</b></div>'}
  if(w.type==='gate'){const g=p.g||{par:false,a:false,b:false};
   h+='<div class="grid"><div><div class="tg" role="group" aria-label="Schaltung"><button class="tgb" type="button" data-gpar="0" aria-pressed="'+!g.par+'">Hintereinander</button><button class="tgb" type="button" data-gpar="1" aria-pressed="'+g.par+'">Nebeneinander</button></div><p></p><div class="tg"><button class="tgb" type="button" data-gsw="a" aria-pressed="'+g.a+'">Schalter A '+(g.a?'gedrückt':'offen')+'</button><button class="tgb" type="button" data-gsw="b" aria-pressed="'+g.b+'">Schalter B '+(g.b?'gedrückt':'offen')+'</button></div></div><div class="fig">'+gateSVG(g.par,g.a,g.b)+'</div></div>';
@@ -1215,7 +1215,7 @@ $('ov').addEventListener('click',e=>{const t=e.target;if(!VQ)return;const b=t.cl
 function MM(s){const p=SP(s.id);p.mm=p.mm||{};p.mm.c=p.mm.c||[];p.mm.q=p.mm.q||{};return p.mm}
 function mmOk(s){const p=SP(s.id);return !S.set.mmReq||p.solved||!!(p.mm&&p.mm.done)}
 function mmQ(s){return MMQ[s.id]||[]}
-function mmLockHTML(){return '<div class="hint">🔒 Erst den <b>echten Versuch</b> machen: Im Reiter ② Experiment, Schritt 3, hakt ihr den Partner-Check ab, beantwortet die zwei Kontrollfragen'+(S.set.mmLehrer?' und lasst euch den Versuch von der Lehrkraft bestätigen':'')+'. Dann öffnen sich Auswertung und Aufgaben.</div><div class="row"><button class="btn" type="button" data-tab="mit">② Experiment</button></div>'}
+function mmLockHTML(){return '<div class="hint">🔒 Erst den <b>echten Versuch</b> machen: Im Reiter Experiment (bei Station 1: Ausprobieren), Schritt 3, hakt ihr den Partner-Check ab, beantwortet die zwei Kontrollfragen'+(S.set.mmLehrer?' und lasst euch den Versuch von der Lehrkraft bestätigen':'')+'. Dann öffnen sich Auswertung und Aufgaben.</div><div class="row"><button class="btn" type="button" data-tab="mit">② Experiment</button></div>'}
 function mmState(s){const m=MM(s),qs=mmQ(s);const chk=MMCHECK.every((x,j)=>m.c[j]);const qok=qs.every((q,j)=>m.q[j]===q[2]);return {chk,qok,lk:!S.set.mmLehrer||!!m.lk}}
 function mmHTML(s){if(!S.set.mmReq)return '';const p=SP(s.id),m=MM(s),qs=mmQ(s),st=mmState(s),dis=m.done?' disabled':'',open=p.verm.saved;
  let h='<div class="step mmbox'+(open?'':' dim')+'" id="mmbox"><h3><span class="num">3</span> Echter Versuch erledigt?</h3>';
@@ -1240,12 +1240,12 @@ function notenHTML(r){const my=GRADE.find(x=>r.pc>=x[0]);let h='<div class="info
 
 /* ---------- Klassen-Takt: Freigabe-Wort, Phasen, gemeinsame Sicherung ---------- */
 function phaseHTML(s){if(!S.set.takt)return '';const p=SP(s.id);const ph=p.solved?2:(p.verm&&p.verm.saved?1:0);
- const L=[['❓','Fragen klären','Lesen, Vermutung'],['🔧','Arbeitsphase','Versuch, Auswertung, Aufgaben'],['🤝','Gemeinsame Sicherung','mit der ganzen Klasse']];
+ const L=[['❓','Fragen klären',s.explore?'Auftrag, Vermutung':'Lesen, Vermutung'],['🔧','Arbeitsphase',s.explore?'Ausprobieren, Wissen, Auswertung, Aufgaben':'Versuch, Auswertung, Aufgaben'],['🤝','Gemeinsame Sicherung','mit der ganzen Klasse']];
  return '<div class="phases">'+L.map((x,j)=>'<div class="ph'+(j===ph?' on':j<ph?' done':'')+'"><b>'+x[0]+' '+(j+1)+'. '+x[1]+'</b><span>'+x[2]+'</span></div>').join('<span class="pharr">→</span>')+'</div>'}
 function openRelease(s){const i=ST.indexOf(s)+1;show('<div class="sheet">'+head()+'<h2>⏳ Station '+i+': '+esc(s.name)+'</h2><p class="note">„Hier geht es gleich weiter – aber alle zusammen! Eure Lehrkraft startet die Station für die ganze Klasse und nennt euch das Freigabe-Wort.“ – Frau Funke</p><div class="info"><p><b>So arbeiten wir an jeder Station:</b></p><ol><li><b>❓ Fragen klären:</b> Lesen und eure Vermutung festhalten.</li><li><b>🔧 Arbeitsphase:</b> echter Versuch, Werkbank, Auswertung und Aufgaben.</li><li><b>🤝 Gemeinsame Sicherung:</b> Alle vergleichen ihre Ergebnisse mit der Klasse. Erst dann geht es zur nächsten Station.</li></ol></div><div class="row"><input id="relin" type="text" autocomplete="off" autocapitalize="characters" placeholder="Freigabe-Wort" style="font:18px system-ui;min-height:44px;padding:6px 10px;border-radius:10px;border:2px solid #a8895a;text-transform:uppercase"><button class="btn gold" type="button" data-rel="'+s.id+'">Station starten</button></div><div class="msg n" id="relmsg"></div><p class="small">Wartezeit nutzen: ✍️ Erklärungen in eigenen Worten, 📓 Merkheft, 📖 Fachbegriffe oder die Wahlstation Metall-Detektiv.</p></div>')}
 const normW=w=>String(w||'').toUpperCase().replace(/Ä/g,'AE').replace(/Ö/g,'OE').replace(/Ü/g,'UE').replace(/ß/g,'SS').replace(/[^A-Z]/g,'');
 $('ov').addEventListener('click',e=>{const b=e.target.closest('[data-rel]');if(!b)return;const s=byId(b.dataset.rel);
- if(normW($('relin').value)===normW(TAKTW[s.id])){(S.prog.rel=S.prog.rel||{})[s.id]=true;save();drawScene();openSt(s.id,'lesen')}else{$('relmsg').textContent='Das Wort stimmt nicht. Wartet auf das Freigabe-Wort eurer Lehrkraft.'}});
+ if(normW($('relin').value)===normW(TAKTW[s.id])){(S.prog.rel=S.prog.rel||{})[s.id]=true;save();drawScene();openSt(s.id)}else{$('relmsg').textContent='Das Wort stimmt nicht. Wartet auf das Freigabe-Wort eurer Lehrkraft.'}});
 function sichHTML(s){if(!S.set.takt)return '';const p=SP(s.id),i=ST.indexOf(s);const nx=ST[i+1];const done=!!(p.sich);
  return '<div class="sich"><h3>🤝 Gemeinsame Sicherung</h3><p>Wartet jetzt auf die Sicherung mit der ganzen Klasse. Bereitet vor:</p><ol><li>Euer Ergebnis in einem Satz (vergleicht es mit dem Merkheft-Eintrag oben).</li><li>Eine Frage oder Schwierigkeit, die ihr hattet.</li></ol><label class="opt"><input type="checkbox" data-sich="'+s.id+'"'+(done?' checked':'')+'><span><b>Gesichert:</b> Wir haben unser Ergebnis mit der Klasse verglichen und den Merkheft-Eintrag ins Heft übernommen.</span></label>'+(nx?'<p class="small">Danach startet eure Lehrkraft Station '+(i+2)+' für alle. Bis dahin: ✍️ In eigenen Worten erklären.</p>':'')+'</div>'}
 $('ov').addEventListener('change',e=>{const t=e.target;if(t.matches&&t.matches('[data-sich]')){SP(t.dataset.sich).sich=t.checked;save()}});
