@@ -113,7 +113,7 @@ dl.fb dt{font-weight:700;color:#7a4a08}dl.fb dd{margin:0}
 .small{font-size:14px;color:var(--soft)}
 .sheet .small{color:#6b5a3a}
 .vok .vq{font-size:20px;font-weight:600;background:#fffdf6;border:2px solid #dccfae;border-radius:14px;padding:14px 16px}.vo{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:12px 0}.vo .btn{min-height:52px;font-size:17px}.vo .btn:disabled{opacity:.45}.vo .btn.vright{background:#1f8a4c!important;color:#fff!important;opacity:1!important;box-shadow:0 0 0 3px #9be3b5}.vo .btn.vwrong{background:#b8392b!important;color:#fff!important;opacity:1!important}
-.task.xbad{outline:3px solid var(--bad);outline-offset:3px}.tipp{background:#fff7da;border:2px dashed #d9b34a;border-radius:12px;padding:8px 12px}.ws.metal th svg{display:block;margin-bottom:4px}.hs.extra:not(.done)::after{background:radial-gradient(circle,#fff 0 25%,#8ec5ff 40%,transparent 70%);box-shadow:0 0 18px 6px #5aa0ff99}.worte{margin-top:10px;background:#fff;border-radius:10px;padding:8px 12px;color:#1f1a14}.worte summary{cursor:pointer;font-weight:700;min-height:32px}
+.task.xbad{outline:3px solid var(--bad);outline-offset:3px}.tipp{background:#fff7da;border:2px dashed #d9b34a;border-radius:12px;padding:8px 12px}.ws.metal th svg{display:block;margin-bottom:4px}.hs.extra::after{background:radial-gradient(circle,#fff 0 22%,#2f7bff 42%,transparent 72%);box-shadow:0 0 18px 7px #2f7bffcc}.hs.extra.done::after{background:radial-gradient(circle,#cfe0ff 0 22%,#1d4fb0 42%,transparent 72%);box-shadow:0 0 10px 3px #1d4fb099;animation:none}.bluedot{display:inline-block;width:12px;height:12px;border-radius:50%;background:#2f7bff;box-shadow:0 0 6px #2f7bff;vertical-align:-1px}.worte{margin-top:10px;background:#fff;border-radius:10px;padding:8px 12px;color:#1f1a14}.worte summary{cursor:pointer;font-weight:700;min-height:32px}
 .awsheet .step.disk{background:#eef4ff;border:2px solid #9db4dd;border-radius:12px;padding:12px;margin:10px 0}.step.disk .ord label.badl span{color:#b3261e}
 .okc{color:#7be0a4;font-weight:700}
 /* Höhlen */
@@ -520,22 +520,22 @@ const BGS={"h2": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/6xaJSlACEQA
 const CAVES=[
  {id:'h1',name:'Höhle 1: Die Tropfsteinhalle',short:'Tropfsteinhalle',goal:'Licht machen',st:['s1','s2','s3'],ar:16/9,
   intro:'Ihr seid in der Tropfsteinhalle. Hier ist es stockdunkel. Macht Licht mit dem Rucksack, baut eine Notlampe und findet heraus, was den Strom leitet. Dann öffnet sich das erste Gitter. Insgesamt führt der Weg durch vier Höhlen.',
-  hs:[{id:'s1',name:'Taschenlampe',x:11,y:82,w:14,h:13},{id:'s2',name:'Felsnische mit Lämpchen',x:4,y:52,w:16,h:14},{id:'s3',name:'Prüfplatz',x:20.5,y:32,w:21.5,h:9},{id:'bag',name:'Rucksack',x:36,y:59,w:10,h:20},{id:'metall',name:'Wahlstation: Metall-Detektiv',x:47,y:75,w:19,h:15},{id:'gate',name:'Gitter 1',x:89.5,y:42,w:10,h:24}],
+  hs:[{id:'s1',name:'Taschenlampe',x:11,y:82,w:14,h:13},{id:'s2',name:'Felsnische mit Lämpchen',x:4,y:52,w:16,h:14},{id:'s3',name:'Prüfplatz',x:20.5,y:32,w:21.5,h:9},{id:'bag',name:'Rucksack',x:36,y:59,w:10,h:20},{id:'metall',name:'Blaue Wahlstation: Metall-Detektiv',x:47,y:75,w:19,h:15},{id:'fehler',name:'Blaue Wahlstation: Fehlersuche',x:34,y:15,w:6,h:12},{id:'lampe',name:'Blaue Wahlstation: Taschenlampe von innen',x:78,y:18,w:9,h:15},{id:'kabel',name:'Blaue Wahlstation: Kabel',x:89,y:76,w:9,h:14},{id:'gate',name:'Gitter 1',x:89.5,y:42,w:10,h:24}],
   gate:[{t:'mc',q:'Die Notlampe leuchtet nur, wenn …',o:['der Stromkreis geschlossen ist: vom Minuspol durch das Lämpchen zurück zum Pluspol.','beide Leitungen am Pluspol hängen.','das Lämpchen direkt auf der Batterie liegt, egal wie.'],a:0},
    {t:'mc',q:'Mit welchem Gegenstand aus dem Rucksack könnt ihr eine Leitung verlängern?',o:['Gummiband','Alufolienstreifen','Holzstäbchen'],a:1}]},
  {id:'h2',name:'Höhle 2: Die Brückenhalle',short:'Brückenhalle',goal:'Schalten und Licht verteilen',st:['s4','s5'],ar:1318/736,
   intro:'Hinter dem Gitter liegt die Brückenhalle. Früher war sie Teil einer Schauhöhle mit Führungen für Besucher – deshalb hängen hier noch eine alte Lampe und zwei Lichtschalter an den Felswänden. Seit die Schauhöhle geschlossen ist, sind die Kabel abgeklemmt. Repariert das Brückenlicht mit dem Material aus dem Rucksack. Unten fließt ein unterirdischer Fluss. Am Sandstrand schlagt ihr euer Nachtlager auf und bringt Licht für alle hinein.',
-  hs:[{id:'s4',name:'Hängebrücke',x:19.5,y:17,w:62,h:26},{id:'s4',name:'Lichtschalter links',x:9,y:16,w:4,h:8},{id:'s4',name:'Lichtschalter rechts',x:87.5,y:16,w:4,h:8},{id:'s4',name:'Schild: nur zu zweit',x:16.5,y:51,w:5.5,h:17},{id:'s5',name:'Nachtlager am Fluss',x:59.5,y:71,w:37,h:25},{id:'bag',name:'Rucksack',x:10,y:66,w:9.5,h:20},{id:'gate',name:'Gitter 2',x:53,y:45,w:9,h:17}],
+  hs:[{id:'s4',name:'Hängebrücke',x:19.5,y:17,w:62,h:26},{id:'s4',name:'Lichtschalter links',x:9,y:16,w:4,h:8},{id:'s4',name:'Lichtschalter rechts',x:87.5,y:16,w:4,h:8},{id:'s4',name:'Schild: nur zu zweit',x:16.5,y:51,w:5.5,h:17},{id:'s5',name:'Nachtlager am Fluss',x:59.5,y:71,w:37,h:25},{id:'bag',name:'Rucksack',x:10,y:66,w:9.5,h:20},{id:'tresor',name:'Blaue Wahlstation: Tresor mit zwei Schlüsseln',x:2,y:38,w:7,h:12},{id:'kette',name:'Blaue Wahlstation: Lichterketten-Rätsel',x:32,y:42,w:8,h:11},{id:'plan',name:'Blaue Wahlstation: Schaltplan-Übersetzer',x:80,y:46,w:12,h:14},{id:'gate',name:'Gitter 2',x:53,y:45,w:9,h:17}],
   gate:[{t:'mc',q:'Das Brückenlicht soll nur leuchten, wenn an beiden Enden jemand drückt. Wie liegen die Schalter?',o:['Hintereinander (UND-Schaltung)','Nebeneinander (ODER-Schaltung)','Es reicht ein Schalter.'],a:0},
    {t:'mc',q:'Ihr habt zwei Lampen am Lager parallel geschaltet. Eine geht kaputt. Was passiert mit der anderen?',o:['Sie leuchtet weiter.','Sie geht auch aus.','Sie leuchtet schwächer.'],a:0}]},
  {id:'h3',name:'Höhle 3: Der alte Technikraum',short:'Technikraum',goal:'Gefahren erkennen und sicher bleiben',st:['s6','s9'],ar:1344/756,
   intro:'Hinter dem zweiten Gitter liegt der alte Technikraum der Schauhöhle. Von hier aus wurde früher der Strom für die Höhlenbeleuchtung verteilt: An der Felswand hängt ein Sicherungskasten, auf einem Felsregal liegen alte Baustrahler, Werkzeug und eine Kabeltrommel, auf einem Steintisch Batterien. Findet heraus, was zu viel Spannung anrichtet, wie Sicherungen schützen und welche Geräte man gefahrlos benutzen kann.',
-  hs:[{id:'s6',name:'Steintisch',x:30.5,y:74,w:38.5,h:26},{id:'s9',name:'Sicherungskasten',x:42,y:22,w:15,h:22},{id:'s9',name:'Alte Geräte',x:58,y:37,w:25,h:36},{id:'bag',name:'Rucksack',x:8.5,y:65,w:12.5,h:22},{id:'gate',name:'Gitter 3',x:89,y:34,w:10,h:32}],
+  hs:[{id:'s6',name:'Steintisch',x:30.5,y:74,w:38.5,h:26},{id:'s9',name:'Sicherungskasten',x:42,y:22,w:15,h:22},{id:'s9',name:'Alte Geräte',x:58,y:37,w:25,h:36},{id:'bag',name:'Rucksack',x:8.5,y:65,w:12.5,h:22},{id:'typ',name:'Blaue Wahlstation: Typenschild-Detektiv',x:80,y:13,w:10,h:10},{id:'gefahr',name:'Blaue Wahlstation: Gefahren in der Wohnung',x:57.5,y:25.5,w:5,h:9},{id:'akku',name:'Blaue Wahlstation: Batterie oder Akku?',x:16,y:30,w:10,h:15},{id:'gate',name:'Gitter 3',x:89,y:34,w:10,h:32}],
   gate:[{t:'mc',q:'Ein Lämpchen mit der Nennspannung 4 V wird an einen 9-V-Block angeschlossen. Was passiert?',o:['Es leuchtet genau richtig.','Es brennt durch, weil die Spannung viel zu groß ist.','Es leuchtet gar nicht, weil 9 V zu wenig ist.'],a:1},
    {t:'mc',q:'Im Sicherungskasten ist der Sicherungsautomat herausgesprungen. Was tut ihr zuerst?',o:['Sofort wieder einschalten.','Den Fehler suchen, z. B. das kaputte Gerät ausstecken – erst dann wieder einschalten.','Den Automaten mit einem Draht überbrücken.'],a:1}]},
  {id:'h4',name:'Höhle 4: Die Magnetgrotte',short:'Magnetgrotte',goal:'Den Weg hinaus finden',st:['s7','s8'],ar:1344/756,
   intro:'Die letzte Grotte! An den Wänden glitzert Eisenerz. Baut einen Kompass, damit ihr den richtigen Gang findet, und angelt den Gitterschlüssel aus der Felsspalte – dann seid ihr draußen.',
-  hs:[{id:'s7',name:'Pfütze mit Kompass',x:11,y:70,w:30,h:25},{id:'s7',name:'Zwei Gänge',x:37,y:12,w:34,h:32},{id:'s8',name:'Felsspalte mit Schlüssel',x:50,y:78,w:38,h:17},{id:'bag',name:'Rucksack',x:36.5,y:59,w:6.5,h:18},{id:'gate',name:'Gitter am Ausgang',x:83,y:30,w:13,h:33}],
+  hs:[{id:'s7',name:'Pfütze mit Kompass',x:11,y:70,w:30,h:25},{id:'s7',name:'Zwei Gänge',x:37,y:12,w:34,h:32},{id:'s8',name:'Felsspalte mit Schlüssel',x:50,y:78,w:38,h:17},{id:'bag',name:'Rucksack',x:36.5,y:59,w:6.5,h:18},{id:'kompass',name:'Blaue Wahlstation: Kompass-Profi',x:12,y:39,w:10,h:12},{id:'erde',name:'Blaue Wahlstation: Die Erde ist ein Magnet',x:23,y:17,w:10,h:13},{id:'alltag',name:'Blaue Wahlstation: Magnete im Alltag',x:72,y:14,w:6,h:12},{id:'gate',name:'Gitter am Ausgang',x:83,y:30,w:13,h:33}],
   gate:[{t:'mc',q:'Welcher Gegenstand wird von einem Magneten angezogen?',o:['Kupferdraht','Eisennagel','Alufolie'],a:1},
    {t:'mc',q:'Was passiert mit dem Elektromagneten, wenn ihr den Strom ausschaltet?',o:['Er bleibt für immer magnetisch.','Er verliert seinen Magnetismus und lässt den Schlüssel los.','Er wird noch stärker.'],a:1}]}
 ];
@@ -811,6 +811,177 @@ const MMQ={
 
 /* Klassen-Takt (Philipp 2026-12-15): alle machen dieselbe Station, Lehrkraft gibt sie mit einem Freigabe-Wort frei, danach gemeinsame Sicherung. */
 const TAKTW={s1:'FUNKE',s2:'DRAHT',s3:'KUPFER',s4:'SCHALTER',s5:'FLUSS',s6:'VOLT',s9:'SICHERUNG',s7:'KOMPASS',s8:'SPULE'};
+
+/* ---------- Blaue Wahlstationen für schnelle Gruppen (Philipp 2026-12-16) ----------
+   Je Höhle eine weitere freiwillige Station. Hier: Zeichenhilfen + Inhalte. Hotspots in caves.js (CAVES[i].hs). */
+
+/* Realistische Zeichnungen (wie ein Foto vom Tisch, von schräg oben) */
+const RB=(x,y)=>'<g><rect x="'+(x-36)+'" y="'+(y-20)+'" width="72" height="40" rx="4" fill="#1f4fb8" stroke="#0d2a6b" stroke-width="2"/><rect x="'+(x-36)+'" y="'+(y-4)+'" width="72" height="10" fill="#f2c230"/><text x="'+x+'" y="'+(y+15)+'" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">4,5 V</text>'+
+ '<path d="M'+(x-16)+','+(y-20)+'v-10" stroke="#b8862b" stroke-width="5" stroke-linecap="round"/><path d="M'+(x+16)+','+(y-20)+'v-22" stroke="#b8862b" stroke-width="5" stroke-linecap="round"/>'+
+ '<text x="'+(x-27)+'" y="'+(y-8)+'" font-size="13" font-weight="800" fill="#ffb4ad">+</text><text x="'+(x+21)+'" y="'+(y-8)+'" font-size="15" font-weight="800" fill="#bcd6ff">–</text></g>';
+const RL=(x,y,on)=>(on?'<circle cx="'+x+'" cy="'+(y-19)+'" r="24" fill="#ffe46a" opacity=".55"/>':'')+'<rect x="'+(x-22)+'" y="'+y+'" width="44" height="14" rx="3" fill="#4a4a4a"/><rect x="'+(x-8)+'" y="'+(y-8)+'" width="16" height="9" fill="#b9b9b9" stroke="#777"/>'+
+ '<circle cx="'+x+'" cy="'+(y-19)+'" r="12" fill="'+(on?'#fff6b0':'#eef4fb')+'" stroke="#8aa0b8" stroke-width="1.5"/><path d="M'+(x-4)+','+(y-10)+'l1,-9 3,-3 3,3 1,9" fill="none" stroke="'+(on?'#e08a00':'#777')+'" stroke-width="1.5"/>'+
+ '<circle cx="'+(x-16)+'" cy="'+(y+7)+'" r="3.5" fill="#d9a93d"/><circle cx="'+(x+16)+'" cy="'+(y+7)+'" r="3.5" fill="#d9a93d"/>';
+const RS=(x,y,closed)=>'<rect x="'+(x-28)+'" y="'+(y-8)+'" width="56" height="18" rx="3" fill="#c9945a" stroke="#8a5d2e"/><circle cx="'+(x-19)+'" cy="'+(y+1)+'" r="3.5" fill="#d9a93d"/><circle cx="'+(x+19)+'" cy="'+(y+1)+'" r="3.5" fill="#d9a93d"/>'+
+ (closed?'<line x1="'+(x-19)+'" y1="'+(y+1)+'" x2="'+(x+19)+'" y2="'+(y+1)+'" stroke="#9aa3ad" stroke-width="4"/><circle cx="'+(x+19)+'" cy="'+(y-1)+'" r="4" fill="#d33"/>':'<line x1="'+(x-19)+'" y1="'+(y+1)+'" x2="'+(x+11)+'" y2="'+(y-17)+'" stroke="#9aa3ad" stroke-width="4"/><circle cx="'+(x+11)+'" cy="'+(y-17)+'" r="4" fill="#d33"/>');
+/* Anschlusspunkte: b+ b- | l0a l0b | s0a s0b */
+function RPT(sc,id){if(Array.isArray(id))return id;const t=id[0];if(t==='b'){const[x,y]=sc.b;return id==='b+'?[x-16,y-30]:[x+16,y-42]}
+ const i=+id[1],side=id[2];if(t==='l'){const[x,y]=sc.l[i];return[x+(side==='a'?-16:16),y+7]}const[x,y]=sc.s[i];return[x+(side==='a'?-19:19),y+1]}
+/* sc={b:[x,y],l:[[x,y,on]],s:[[x,y,closed]],c:[[von,nach,farbe,bogen]]} */
+function REAL(sc,W,H,lab){W=W||300;H=H||190;let s='<svg viewBox="0 0 '+W+' '+H+'" width="'+W+'" role="img" aria-label="'+(lab||'Versuchsaufbau')+'"><rect width="'+W+'" height="'+H+'" rx="12" fill="#ead6b4"/><path d="M0,48H'+W+'M0,108H'+W+'M0,168H'+W+'" stroke="#dcc39a" stroke-width="2"/>';
+ s+=RB(sc.b[0],sc.b[1])+(sc.l||[]).map(l=>RL(l[0],l[1],l[2])).join('')+(sc.s||[]).map(w=>RS(w[0],w[1],w[2])).join('');
+ s+=sc.c.map(c=>{const p=RPT(sc,c[0]),q=RPT(sc,c[1]),mx=(p[0]+q[0])/2,my=(p[1]+q[1])/2,dx=q[0]-p[0],dy=q[1]-p[1],L=Math.hypot(dx,dy)||1,k=c[3]||0,cx=Array.isArray(k)?k[0]:mx-dy/L*k,cy=Array.isArray(k)?k[1]:my+dx/L*k;
+  const d='M'+p[0]+','+p[1]+' Q'+cx.toFixed(1)+','+cy.toFixed(1)+' '+q[0]+','+q[1];
+  if(c[4]==='wolle')return '<path d="'+d+'" fill="none" stroke="#9c8560" stroke-width="5" stroke-linecap="round"/><path d="'+d+'" fill="none" stroke="#f6efdc" stroke-width="3" stroke-dasharray="4 2"/>';
+  return '<path d="'+d+'" fill="none" stroke="#0005" stroke-width="6" stroke-linecap="round"/><path d="'+d+'" fill="none" stroke="'+c[2]+'" stroke-width="4" stroke-linecap="round"/><circle cx="'+p[0]+'" cy="'+p[1]+'" r="3" fill="#555"/><circle cx="'+q[0]+'" cy="'+q[1]+'" r="3" fill="#555"/>'}).join('');
+ return s+(lab?'<text x="10" y="'+(H-8)+'" font-size="15" font-weight="800" fill="#5a3d1c">'+lab+'</text>':'')+'</svg>'}
+
+/* Schaltpläne mit den bekannten Schaltzeichen (LAMP, BAT, SW aus data.js) */
+const PL=(body,lab)=>'<svg viewBox="0 0 200 140" width="200" role="img" aria-label="Schaltplan '+(lab||'')+'"><rect width="200" height="140" rx="10" fill="#fff" stroke="#d8c7a3"/>'+body+(lab?'<text x="10" y="22" font-size="16" font-weight="800" fill="#2f6fd8">'+lab+'</text>':'')+'</svg>';
+const PLINE='fill="none" stroke="#333" stroke-width="3"';
+const DOT=(x,y)=>'<circle cx="'+x+'" cy="'+y+'" r="4.5" fill="#333"/>';
+const PLAN={
+ eins:(sw,cl)=>'<path d="M30,40H170V115H30Z" '+PLINE+'/>'+LAMP(sw?75:100,40,'off','')+(sw?SW(130,40,!!cl,''):'')+BAT(100,115,''),
+ reihe:()=>'<path d="M30,40H170V115H30Z" '+PLINE+'/>'+LAMP(75,40,'off','')+LAMP(130,40,'off','')+BAT(100,115,''),
+ par:(sw)=>'<path d="M30,35H170V118H30Z M30,75H170" '+PLINE+'/>'+LAMP(100,35,'off','')+LAMP(sw?75:100,75,'off','')+(sw?SW(130,75,false,''):'')+BAT(100,118,'')+DOT(30,75)+DOT(170,75),
+ swHaupt:()=>'<path d="M30,35H170V118H30Z M30,75H170" '+PLINE+'/>'+LAMP(100,35,'off','')+LAMP(100,75,'off','')+SW(60,118,false,'')+BAT(130,118,'')+DOT(30,75)+DOT(170,75),
+ und:()=>'<path d="M30,40H170V115H30Z" '+PLINE+'/>'+LAMP(100,40,'off','')+SW(55,115,false,'')+BAT(100,115,'')+SW(145,115,false,''),
+ oder:()=>'<path d="M30,35H170V118H30Z M30,75H170" '+PLINE+'/>'+SW(100,35,false,'')+SW(100,75,false,'')+LAMP(65,118,'off','')+BAT(130,118,'')+DOT(30,75)+DOT(170,75)};
+const ROW=arr=>'<div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center">'+arr.join('')+'</div>';
+const FIGC=(a,b)=>'<div style="display:flex;flex-direction:column;gap:8px;align-items:center">'+a+b+'</div>';
+
+/* Szenen (Bild = echter Aufbau) */
+const RSZ={
+ eins:{b:[150,165],l:[[225,75,false]],s:[[80,60,false]],c:[['b+','s0a','#d33',[60,120]],['s0b','l0a','#222',[150,40]],['l0b','b-','#2f6fd8',[240,130]]]},
+ swOff:{b:[150,165],l:[[75,75,false]],s:[[220,60,false]],c:[['b+','l0a','#d33',[55,130]],['l0b','s0a','#222',[150,45]],['s0b','b-','#2f6fd8',[245,125]]]},
+ reihe:{b:[150,165],l:[[75,75,true],[225,75,true]],c:[['b+','l0a','#d33',[55,130]],['l0b','l1a','#222',[150,20]],['l1b','b-','#2f6fd8',[245,130]]]},
+ par:{b:[150,165],l:[[70,70,true],[230,70,true]],c:[['b+','l0a','#d33',[50,125]],['l0b','b-','#1f9e5a',[125,70]],['b+','l1a','#f08a00',[175,85]],['l1b','b-','#2f6fd8',[250,130]]]},
+ parSw:{b:[150,165],l:[[70,70,true],[240,115,false]],s:[[215,45,false]],c:[['b+','l0a','#d33',[50,125]],['l0b','b-','#1f9e5a',[125,70]],['b+','s0a','#f08a00',[150,60]],['s0b','l1b','#222',[275,70]],['l1a','b-','#2f6fd8',[200,125]]]},
+ swHaupt:{b:[150,165],l:[[100,55,false],[230,75,false]],s:[[55,150,false]],c:[['b+','s0b','#d33',[100,135]],['s0a','l0a','#222',[25,80]],['l0a','l1a','#f08a00',[150,0]],['l0b','b-','#1f9e5a',[160,70]],['l1b','b-','#2f6fd8',[250,130]]]},
+ reiheSw:{b:[150,165],l:[[90,60,false],[230,75,false]],s:[[55,150,false]],c:[['b+','s0b','#d33',[100,135]],['s0a','l0a','#222',[25,80]],['l0b','l1a','#f08a00',[165,20]],['l1b','b-','#2f6fd8',[250,130]]]},
+ und:{b:[150,165],l:[[230,75,false]],s:[[55,150,false],[100,60,false]],c:[['b+','s0b','#d33',[100,135]],['s0a','s1a','#222',[25,80]],['s1b','l0a','#f08a00',[165,40]],['l0b','b-','#2f6fd8',[250,130]]]},
+ oder:{b:[150,165],l:[[65,75,false]],s:[[215,45,false],[215,105,false]],c:[['b-','s0a','#2f6fd8',[150,70]],['b-','s1a','#1f9e5a',[180,120]],['s0b','s1b','#222',[268,76]],['s0b','l0b','#f08a00',[150,0]],['l0a','b+','#d33',[45,130]]]},
+ f1:{b:[150,165],l:[[150,60,false]],c:[['l0a','b+','#d33',[90,110]],['l0b','b+','#2f6fd8',[140,105]]]},
+ f2:{b:[150,165],l:[[150,60,false]],c:[['l0a','b+','#d33',[90,110]],['l0b',[235,120],'#2f6fd8',[230,80]]]},
+ f3:{b:[150,165],l:[[150,60,false]],c:[['l0a','b+','#d33',[90,110]],['l0b','b-','#2f6fd8',[210,90],'wolle']]},
+ heft:{b:[150,165],l:[[65,70,true],[235,75,true]],s:[[150,45,true]],c:[['b+','l0a','#d33',[45,125]],['l0b','s0a','#222',[100,40]],['s0b','l1a','#f08a00',[200,40]],['l1b','b-','#2f6fd8',[250,130]]]}};
+
+const PLAN_LESEN='<p>Im Bild sind Kabel krumm, bunt und verschieden lang. Im <b>Schaltplan</b> zählt nur: <b>Was ist womit verbunden?</b> Fahrt mit dem Finger vom Minuspol jedes Kabel entlang. Gehen an einem Anschluss zwei Kabel weg, gibt es zwei Wege (<b>parallel</b>). Im Plan: Schaltzeichen, gerade Linien, Punkt an Verzweigungen.</p>'+
+ '<div class="fig">'+ROW([REAL(RSZ.par,300,190,'Bild'),PL(PLAN.par(false),'Plan')])+'</div>'+
+ '<p><b>✍️ Heft:</b> Zeichnet den Schaltplan zu diesem Aufbau.</p><div class="fig">'+REAL(RSZ.heft,300,190,'Heft')+'</div>'+
+ '<details><summary><b>Lösung anzeigen</b></summary><div class="fig">'+PL('<path d="M30,40H170V115H30Z" '+PLINE+'/>'+LAMP(75,40,'off','')+LAMP(130,40,'off','')+SW(150,115,true,'')+BAT(80,115,''))+'</div></details>';
+
+/* Taschenlampe im Längsschnitt */
+const TLAMP_SVG='<svg viewBox="0 0 440 170" width="440" role="img" aria-label="Taschenlampe von innen mit Nummern 1 bis 5"><rect width="440" height="170" rx="12" fill="#fff"/>'+
+ '<path d="M40,50H330L380,25V145L330,120H40Z" fill="#e6ecf2" stroke="#555" stroke-width="3"/>'+
+ '<rect x="70" y="68" width="110" height="34" rx="6" fill="#2b2b2b"/><rect x="180" y="68" width="110" height="34" rx="6" fill="#2b2b2b"/><rect x="290" y="78" width="6" height="14" fill="#b9b9b9"/><rect x="176" y="78" width="6" height="14" fill="#b9b9b9"/>'+
+ '<text x="125" y="90" text-anchor="middle" font-size="12" fill="#fff">1,5 V</text><text x="235" y="90" text-anchor="middle" font-size="12" fill="#fff">1,5 V</text>'+
+ '<path d="M46,72l12,6-12,6 12,6-12,6" fill="none" stroke="#999" stroke-width="3"/>'+
+ '<path d="M50,60H150V54H250" fill="none" stroke="#d9a93d" stroke-width="4"/><path d="M250,54l20,-8" stroke="#d9a93d" stroke-width="4"/><path d="M276,54H330V75" fill="none" stroke="#d9a93d" stroke-width="4"/><rect x="236" y="30" width="50" height="16" rx="4" fill="#c33"/>'+
+ '<circle cx="345" cy="85" r="13" fill="#fff6b0" stroke="#8aa0b8"/><rect x="326" y="78" width="8" height="14" fill="#b9b9b9"/><path d="M358,48L375,30M358,122L375,140" stroke="#bbb" stroke-width="2"/>'+
+ NUM(55,150,1)+'<path d="M55,139V96" stroke="#2f6fd8" stroke-width="1.5"/>'+NUM(125,150,2)+'<path d="M125,139V102" stroke="#2f6fd8" stroke-width="1.5"/>'+NUM(100,25,3)+'<path d="M100,36V58" stroke="#2f6fd8" stroke-width="1.5"/>'+NUM(261,18,4)+NUM(345,150,5)+'<path d="M345,139V98" stroke="#2f6fd8" stroke-width="1.5"/></svg>';
+/* Kabel aufgeschnitten */
+const KABEL_SVG='<svg viewBox="0 0 400 130" width="400" role="img" aria-label="Aufgeschnittenes Kabel"><rect width="400" height="130" rx="12" fill="#fff"/>'+
+ '<rect x="20" y="45" width="230" height="40" rx="18" fill="#d33"/><rect x="250" y="55" width="60" height="20" fill="#e08a3a"/>'+[0,1,2,3,4].map(i=>'<path d="M250,'+(57+i*4)+'L'+(330+i*6)+','+(52+i*6)+'" stroke="#c46a1c" stroke-width="2"/>').join('')+
+ NUM(130,20,1)+'<path d="M130,31V45" stroke="#2f6fd8" stroke-width="1.5"/>'+NUM(330,110,2)+'<path d="M330,99V78" stroke="#2f6fd8" stroke-width="1.5"/></svg>';
+const TYP_HTML='<div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0">'+[['Fernseher','230 V','80 W'],['LED-Lampe','230 V','8 W'],['Staubsauger','230 V','900 W'],['Handy-Ladegerät','230 V','10 W'],['Bohrmaschine','230 V','600 W']].map(g=>'<div style="border:2px solid #777;border-radius:8px;background:#f4f4f4;padding:6px 10px;font:600 13px monospace;min-width:110px">'+g[0]+'<br>'+g[1]+' ~ 50 Hz<br><b style="font-size:15px">'+g[2]+'</b></div>').join('')+'</div>';
+
+const BL='(Blaue Wahlstation: für schnelle Gruppen, freiwillig)';
+const FEHLER_O=['Im Stromkreis ist eine Lücke.','Beide Kabel hängen am selben Pol.','Ein Teil leitet nicht.','Die Batterie ist zu stark.'];
+Object.assign(EXTRA,{
+ /* Höhle 1 */
+ fehler:{name:'Fehlersuche',icon:'🔎',head:'Findet den Fehler',ok:'✓ Wahlstation erledigt: Ihr seid Fehler-Profis!',
+  note:'„Drei Notlampen bleiben dunkel. Findet ihr heraus, warum?“ '+BL,
+  lesen:'<p>Bleibt es dunkel, prüft der Reihe nach: <b>1.</b> Ist der Kreis ohne Lücke? <b>2.</b> Geht ein Weg vom Minuspol zum Pluspol? <b>3.</b> Leiten alle Teile? <b>4.</b> Sitzt das Lämpchen fest?</p>',
+  tasks:[
+   {t:'mc',q:'Warum bleibt es dunkel?',img:REAL(RSZ.f1,300,190,''),o:FEHLER_O,a:1},
+   {t:'mc',q:'Warum bleibt es dunkel?',img:REAL(RSZ.f2,300,190,''),o:FEHLER_O,a:0},
+   {t:'mc',q:'Warum bleibt es dunkel? (Achtung: das helle Band ist ein Wollfaden.)',img:REAL(RSZ.f3,300,190,''),o:FEHLER_O,a:2},
+   {t:'mc',q:'Alles ist richtig verbunden und trotzdem dunkel. Was prüft ihr noch?',o:['Ob das Lämpchen fest sitzt oder durchgebrannt ist','Ob die Kabel rot sind','Ob die Kabel gerade liegen'],a:0}]},
+ lampe:{name:'Taschenlampe von innen',icon:'🔦',head:'Aufgaben',ok:'✓ Wahlstation erledigt: Ihr kennt jetzt das Innere einer Taschenlampe!',
+  note:'„Frau Funke hat ihre alte Taschenlampe aufgeschnitten. Wo ist hier der Stromkreis?“ '+BL,
+  lesen:'<p>Auch in einer Taschenlampe gibt es einen <b>geschlossenen Stromkreis</b>. Statt Kabeln leiten hier eine <b>Feder</b> und ein <b>Metallstreifen</b> im Gehäuse.</p><div class="fig">'+TLAMP_SVG+'</div>',
+  tasks:[
+   {t:'match',q:'Was ist was?',items:['Nummer 1','Nummer 2','Nummer 3','Nummer 4','Nummer 5'],o:['Lämpchen','Feder','Schalter','Batterie','Metallstreifen'],a:[1,3,4,2,0]},
+   {t:'mc',q:'Welche Aufgabe hat der Metallstreifen?',o:['Er ist die Leitung zurück zur Batterie.','Er macht die Lampe schwerer.','Er kühlt die Batterien.'],a:0},
+   {t:'mc',q:'Die Lampe ist aus. Was ist im Inneren passiert?',o:['Der Schalter hat den Stromkreis unterbrochen.','Die Batterien sind verschwunden.','Der Strom fließt jetzt anders herum.'],a:0}]},
+ kabel:{name:'Warum ist ein Kabel so gebaut?',icon:'🧵',head:'Aufgaben',ok:'✓ Wahlstation erledigt: Ihr wisst, was in einem Kabel steckt!',
+  note:'„Schneidet man ein Kabel auf, sieht man zwei Stoffe. Warum gerade diese?“ '+BL,
+  lesen:'<p>Innen liegen viele dünne <b>Kupferdrähte</b>: Kupfer ist ein sehr guter <b>Leiter</b>. Außen ist eine Hülle aus <b>Kunststoff</b>: ein <b>Isolator</b>. Sie schützt uns vor Berührung und verhindert, dass sich zwei Drähte berühren.</p><div class="fig">'+KABEL_SVG+'</div>',
+  tasks:[
+   {t:'match',q:'Was ist was?',items:['Nummer 1','Nummer 2'],o:['Kunststoffhülle (Isolator)','Kupferdrähte (Leiter)'],a:[0,1]},
+   {t:'mc',q:'Warum sind innen viele dünne Drähte statt einem dicken?',o:['Das Kabel bleibt biegsam.','Dann leuchtet die Lampe bunter.','Das Kabel wird schwerer.'],a:0},
+   {t:'mc',q:'Die Hülle eines Kabels ist aufgerissen. Was tut ihr?',o:['Nicht benutzen und einer Lehrkraft zeigen','Einfach weiter benutzen','Mit Tesafilm umwickeln und weitermachen'],a:0}]},
+ /* Höhle 2 */
+ plan:{name:'Schaltplan-Übersetzer',icon:'📐',head:'Übersetzer-Aufgaben',ok:'✓ Wahlstation erledigt: Ihr übersetzt wie Profis zwischen Bild und Plan!',
+  note:'„Ein Forscherteam hat Fotos gemacht, aber die Schaltpläne vergessen. Übersetzt: Bild in Plan und Plan in Bild!“ '+BL,
+  lesen:PLAN_LESEN,
+  tasks:[
+   {t:'mc',q:'Bild → Plan: Welcher Plan passt?',img:FIGC(REAL(RSZ.swOff,300,190,'Bild'),ROW([PL(PLAN.eins(true,true),'A'),PL(PLAN.eins(false),'B'),PL(PLAN.eins(true,false),'C')])),o:['Plan A','Plan B','Plan C'],a:2},
+   {t:'mc',q:'Bild → Plan: Welcher Plan passt?',img:FIGC(REAL(RSZ.reihe,300,190,'Bild'),ROW([PL(PLAN.par(false),'A'),PL(PLAN.reihe(),'B'),PL(PLAN.eins(false),'C')])),o:['Plan A','Plan B','Plan C'],a:1},
+   {t:'mc',q:'Plan → Bild: Welcher Aufbau passt zum Plan?',img:FIGC(PL(PLAN.par(true),'Plan'),ROW([REAL(RSZ.swHaupt,300,190,'A'),REAL(RSZ.parSw,300,190,'B'),REAL(RSZ.reiheSw,300,190,'C')])),o:['Bild A','Bild B','Bild C'],a:1},
+   {t:'match',q:'Was wird im Plan aus …',items:['der Flachbatterie','dem Lämpchen','dem Schalter','dem krummen Kabel','zwei Kabeln an einem Anschluss'],o:['Punkt','Kreis mit Kreuz','gerade Linie','langer dünner und kurzer dicker Strich','Strich mit Lücke'],a:[3,1,4,2,0]}]},
+ tresor:{name:'Tresor mit zwei Schlüsseln',icon:'🔐',head:'Aufgaben',ok:'✓ Wahlstation erledigt: Ihr erkennt UND und ODER im Alltag!',
+  note:'„Ein Tresor geht nur auf, wenn zwei Leute ihren Schlüssel drehen. Die Haustürklingel geht an zwei Türen. Welche Schaltung steckt dahinter?“ '+BL,
+  lesen:'<div class="fig">'+ROW([PL(PLAN.und(),'UND'),PL(PLAN.oder(),'ODER')])+'</div><p><b>UND</b>: Schalter hintereinander, <b>beide</b> müssen geschlossen sein. <b>ODER</b>: Schalter nebeneinander, <b>einer</b> reicht.</p>',
+  tasks:[
+   {t:'match',q:'UND oder ODER?',items:['Tresor mit zwei Schlüsseln','Klingel an Haustür und Gartentür','Innenlicht im Auto: Fahrertür oder Beifahrertür auf','Bohrmaschine: Sicherheitsknopf und Startknopf drücken'],o:['UND','ODER'],a:[0,1,1,0]},
+   {t:'mc',q:'Tresor: Nur Schlüssel A ist gedreht. Was passiert?',o:['Der Tresor bleibt zu.','Der Tresor geht auf.','Der Tresor geht halb auf.'],a:0},
+   {t:'mc',q:'Warum hat die Bohrmaschine eine UND-Schaltung?',o:['Sie soll nicht aus Versehen anlaufen.','Sie wird dadurch stärker.','Sie braucht weniger Strom.'],a:0}]},
+ kette:{name:'Lichterketten-Rätsel',icon:'🎄',head:'Aufgaben',ok:'✓ Wahlstation erledigt: Rätsel gelöst!',
+  note:'„Opa holt die alte Lichterkette vom Dachboden: Ein Lämpchen ist kaputt, und die ganze Kette bleibt dunkel. Bei Omas neuer Kette leuchtet der Rest weiter. Warum?“ '+BL,
+  lesen:'<p>In der <b>Reihenschaltung</b> gibt es nur einen Weg. Ist ein Lämpchen kaputt, ist der Kreis offen: <b>alle</b> gehen aus. In der <b>Parallelschaltung</b> hat jedes Lämpchen seinen eigenen Weg: Die anderen leuchten weiter.</p>',
+  tasks:[
+   {t:'mc',q:'Opas alte Kette: Wie sind die Lämpchen geschaltet?',o:['In Reihe','Parallel'],a:0},
+   {t:'mc',q:'Wie findet Opa das kaputte Lämpchen am schnellsten?',o:['Ein heiles Lämpchen nacheinander gegen jedes tauschen, bis die Kette leuchtet','Die Kette schütteln','Die Kette länger einstecken lassen'],a:0},
+   {t:'mc',q:'Warum sind die Lampen im Haus parallel geschaltet?',o:['Jede Lampe lässt sich allein schalten und leuchtet weiter, wenn eine andere kaputt ist.','Dann sind alle Lampen dunkler.','Dann braucht man keine Schalter.'],a:0}]},
+ /* Höhle 3 */
+ typ:{name:'Typenschild-Detektiv',icon:'🏷️',head:'Aufgaben',ok:'✓ Wahlstation erledigt: Ihr könnt Typenschilder lesen!',
+  note:'„An jedem Gerät klebt ein kleines Schild. Was verrät es uns?“ '+BL,
+  lesen:'<p>Auf dem <b>Typenschild</b> steht die Spannung (<b>V</b>, Volt) und die Leistung (<b>W</b>, Watt). Je mehr Watt, desto mehr Energie braucht das Gerät in jeder Sekunde.</p>'+TYP_HTML,
+  tasks:[
+   {t:'order',q:'Sortiert: von wenig Watt zu viel Watt.',o:['Fernseher','LED-Lampe','Staubsauger','Handy-Ladegerät','Bohrmaschine'],a:[1,3,0,4,2]},
+   {t:'mc',q:'Was bedeuten die 230 V auf allen Schildern?',o:['Die Geräte sind für die Steckdose gebaut.','Alle Geräte brauchen gleich viel Energie.','Die Geräte sind 230 Jahre haltbar.'],a:0},
+   {t:'mc',q:'Wer braucht in einer Stunde mehr Energie?',o:['Der Staubsauger (900 W)','Die LED-Lampe (8 W)','Beide gleich viel'],a:0}]},
+ gefahr:{name:'Gefahren in der Wohnung',icon:'🏠',head:'Aufgaben',ok:'✓ Wahlstation erledigt: Ihr erkennt Gefahren!',
+  note:'„In der Wohnung von Familie Funk ist einiges gefährlich. Was ist in Ordnung, was nicht?“ '+BL,
+  lesen:'<p>Die Steckdose hat <b>230 V</b>: Das ist <b>lebensgefährlich</b>. Wasser, kaputte Kabel und überlastete Steckdosen sind die häufigsten Gefahren.</p>',
+  tasks:[
+   {t:'match',q:'Gefährlich oder in Ordnung?',items:['Mehrfachsteckdose in Mehrfachsteckdose gesteckt','Radio am Badewannenrand','Kabel mit Rissen','Stecker am Stecker ziehen, nicht am Kabel','Kindersicherung in der Steckdose'],o:['gefährlich','in Ordnung'],a:[0,0,0,1,1]},
+   {t:'mc',q:'Ein Gerät qualmt. Was tut ihr zuerst?',o:['Abstand halten und sofort einen Erwachsenen holen','Mit Wasser löschen','Das Gerät aufschrauben'],a:0},
+   {t:'mc',q:'Warum steckt man nie etwas aus Metall in die Steckdose?',o:['Strom fließt durch den Körper: Lebensgefahr!','Die Steckdose wird schmutzig.','Das Metall wird magnetisch.'],a:0}]},
+ akku:{name:'Batterie oder Akku?',icon:'🔋',head:'Aufgaben',ok:'✓ Wahlstation erledigt: Ihr wisst, wohin leere Batterien gehören!',
+  note:'„Im Rucksack liegen Batterien und Akkus durcheinander. Was ist der Unterschied, und wohin mit den leeren?“ '+BL,
+  lesen:'<p>Eine <b>Batterie</b> ist einmal leer und dann fertig. Einen <b>Akku</b> kann man wieder aufladen. Beide enthalten Stoffe, die nicht in den Hausmüll gehören: ab in die <b>Sammelbox</b> (gibt es in jedem Geschäft, das Batterien verkauft). Kaputte oder aufgeblähte Akkus können brennen.</p>',
+  tasks:[
+   {t:'match',q:'Batterie oder Akku?',items:['kann man wieder aufladen','nach dem Leerwerden fertig','steckt im Handy'],o:['Batterie','Akku'],a:[1,0,1]},
+   {t:'mc',q:'Wohin mit leeren Batterien?',o:['In die Sammelbox im Geschäft','In den Hausmüll','In den Gelben Sack'],a:0},
+   {t:'mc',q:'Ein Handy-Akku ist dick aufgebläht. Was ist richtig?',o:['Nicht mehr benutzen und einem Erwachsenen geben','Flach drücken','Weiter laden'],a:0}]},
+ /* Höhle 4 */
+ kompass:{name:'Kompass-Profi',icon:'🧭',head:'Aufgaben',ok:'✓ Wahlstation erledigt: Ihr findet den Weg!',
+  note:'„Mit dem Kompass finden wir aus der Höhle. Aber Vorsicht: Er lässt sich auch täuschen!“ '+BL,
+  lesen:'<p>Die Kompassnadel ist ein kleiner <b>Magnet</b>. Sie dreht sich in Nord-Süd-Richtung. Liegt <b>Eisen</b> oder ein <b>Magnet</b> in der Nähe, zieht er die Nadel weg: Dann zeigt der Kompass falsch.</p>',
+  tasks:[
+   {t:'order',q:'Bringt die Schritte in die richtige Reihenfolge.',o:['Karte drehen, bis Norden auf der Karte zur Nadel passt','Den Weg auf der Karte ablesen','Kompass waagerecht halten','Warten, bis die Nadel ruhig ist'],a:[2,3,0,1]},
+   {t:'mc',q:'Ihr haltet den Kompass auf einen Tisch mit Stahlbeinen. Was passiert?',o:['Die Nadel kann falsch zeigen.','Nichts, Stahl stört nicht.','Die Nadel dreht sich immer im Kreis.'],a:0},
+   {t:'mc',q:'Was müsst ihr deshalb beim Benutzen beachten?',o:['Handy, Schlüssel und Magnete vom Kompass fernhalten','Den Kompass schütteln','Den Kompass in die Sonne legen'],a:0}]},
+ erde:{name:'Die Erde ist ein Magnet',icon:'🌍',head:'Aufgaben',ok:'✓ Wahlstation erledigt: Ihr kennt das Magnetfeld der Erde!',
+  note:'„Warum zeigt der Kompass überall auf der Welt nach Norden?“ '+BL,
+  lesen:'<p>Die Erde verhält sich wie ein riesiger <b>Stabmagnet</b>. Deshalb dreht sich jede Kompassnadel nach Norden. Das Magnetfeld lenkt auch Teilchen von der Sonne zu den Polen: Dort leuchten <b>Polarlichter</b>. Zugvögel und Meeresschildkröten spüren das Magnetfeld und finden so ihren Weg.</p>',
+  tasks:[
+   {t:'mc',q:'Warum zeigt jeder Kompass nach Norden?',o:['Die Erde ist wie ein großer Magnet.','Im Norden ist es kälter.','Der Wind dreht die Nadel.'],a:0},
+   {t:'mc',q:'Wo kann man Polarlichter am ehesten sehen?',o:['In Norwegen, nahe am Nordpol','In Italien','Am Äquator'],a:0},
+   {t:'mc',q:'Welche Tiere nutzen das Magnetfeld der Erde?',o:['Zugvögel','Regenwürmer, um zu graben','Goldfische im Glas, um zu fressen'],a:0}]},
+ alltag:{name:'Magnete im Alltag',icon:'🧲',head:'Aufgaben',ok:'✓ Wahlstation erledigt: Ihr entdeckt Magnete überall!',
+  note:'„Magnete stecken in mehr Dingen, als ihr denkt. Wo sind sie versteckt?“ '+BL,
+  lesen:'<p>Ein <b>Dauermagnet</b> ist immer magnetisch. Ein <b>Elektromagnet</b> nur, wenn Strom fließt: Man kann ihn ein- und ausschalten.</p><ul><li><b>Kühlschranktür:</b> Magnetstreifen in der Dichtung.</li><li><b>Schrottplatz-Kran:</b> hebt Eisen und lässt es beim Ausschalten fallen.</li><li><b>Lautsprecher:</b> Ein Elektromagnet und ein Dauermagnet bewegen die Membran.</li></ul>',
+  tasks:[
+   {t:'match',q:'Welcher Magnet steckt darin?',items:['Kühlschrankdichtung','Schrottplatz-Kran','Kompassnadel'],o:['Dauermagnet','Elektromagnet'],a:[0,1,0]},
+   {t:'mc',q:'Warum nutzt der Kran einen Elektromagneten?',o:['Man kann ihn ausschalten, dann fällt der Schrott ab.','Er ist billiger als ein Seil.','Er zieht auch Holz an.'],a:0},
+   {t:'mc',q:'Der Kran fährt über Eisenschrott und Alu-Dosen. Was hebt er hoch?',o:['Nur das Eisen','Nur die Alu-Dosen','Beides'],a:0}]}});
+
+/* Antwortpositionen mischen (fest, nicht zufällig), damit nicht immer die erste stimmt */
+['fehler','lampe','kabel','plan','tresor','kette','typ','gefahr','akku','kompass','erde','alltag'].forEach((id,i)=>EXTRA[id].tasks.forEach((t,k)=>{if(t.t!=='mc'||t.img)return;const n=t.o.length,r=(i+k*2+1)%n;t.o=t.o.slice(r).concat(t.o.slice(0,r));t.a=(t.a-r+n)%n}));
 
 </script>
 <script>
@@ -1162,15 +1333,15 @@ drawScene();if(!S.prog.intro)openIntro();
 /* ---------- Wahlstation ---------- */
 let curX=null;
 function openExtra(id){curX=id;const X=EXTRA[id],ex=(S.prog.extra=S.prog.extra||{}),done=!!ex[id],xv=(S.prog.xv=S.prog.xv||{})[id]||{};
- let h='<div class="sheet">'+head(done?'<span class="pts">✓ erledigt</span>':'')+'<p class="small" style="margin:0">⭐ Wahlstation (freiwillig)</p><h2>🔩 '+esc(X.name)+'</h2><p class="note">'+esc(X.note)+'</p><div class="info">'+X.lesen+'</div>';
- h+='<h3>Metalle im Alltag – so sehen sie aus</h3><div class="tblwrap"><table class="ws metal"><thead><tr><th>Metall</th><th>Aussehen</th><th>Wo findet ihr es?</th><th>Magnet zieht an?</th></tr></thead><tbody>'+METALLE.map(m=>'<tr><th scope="row">'+m[1]+'<br>'+esc(m[0])+'</th><td>'+esc(m[2])+'</td><td>'+esc(m[3])+'</td><td>'+esc(m[4])+'</td></tr>').join('')+'</tbody></table></div><p class="small">Die Farbfelder sind gezeichnet. Am besten schaut ihr euch echte Gegenstände aus dem Rucksack an.</p>';
- h+='<h3>Detektiv-Aufgaben</h3><div id="xform">'+X.tasks.map((t,k)=>taskHTML(t,k,done?{ok:true}:{v:xv[k]},'mx')).join('')+'</div>';
- h+=done?'<div class="okbox">✓ Wahlstation erledigt – ihr seid echte Metall-Detektive!</div>':'<div class="row"><button class="btn gold" type="button" data-xcheck>Prüfen</button></div><div class="msg n" id="xmsg"></div>';
+ let h='<div class="sheet">'+head(done?'<span class="pts">✓ erledigt</span>':'')+'<p class="small" style="margin:0"><span class="bluedot"></span> Blaue Wahlstation (freiwillig, für schnelle Gruppen)</p><h2>'+(X.icon||'🔩')+' '+esc(X.name)+'</h2><p class="note">'+esc(X.note)+'</p><div class="info">'+X.lesen+'</div>';
+ if(id==='metall')h+='<h3>Metalle im Alltag – so sehen sie aus</h3><div class="tblwrap"><table class="ws metal"><thead><tr><th>Metall</th><th>Aussehen</th><th>Wo findet ihr es?</th><th>Magnet zieht an?</th></tr></thead><tbody>'+METALLE.map(m=>'<tr><th scope="row">'+m[1]+'<br>'+esc(m[0])+'</th><td>'+esc(m[2])+'</td><td>'+esc(m[3])+'</td><td>'+esc(m[4])+'</td></tr>').join('')+'</tbody></table></div><p class="small">Die Farbfelder sind gezeichnet. Am besten schaut ihr euch echte Gegenstände aus dem Rucksack an.</p>';
+ h+='<h3>'+esc(X.head||'Detektiv-Aufgaben')+'</h3><div id="xform">'+X.tasks.map((t,k)=>taskHTML(t,k,done?{ok:true}:{v:xv[k]},'mx')).join('')+'</div>';
+ h+=done?'<div class="okbox">'+esc(X.ok||'✓ Wahlstation erledigt – ihr seid echte Metall-Detektive!')+'</div>':'<div class="row"><button class="btn gold" type="button" data-xcheck>Prüfen</button></div><div class="msg n" id="xmsg"></div>';
  show(h+'</div>')}
 function xCheck(){const X=EXTRA[curX],xv=(S.prog.xv=S.prog.xv||{})[curX]=((S.prog.xv||{})[curX]||{});let bad=[],empty=false;
  document.querySelectorAll('#xform .task').forEach(el=>{const k=+el.dataset.task,t=X.tasks[k],v=readTask(t,el);xv[k]=v;el.classList.remove('xbad');if(!complete(t,v)){empty=true;return}if(!isRight(t,v)){bad.push(k+1);el.classList.add('xbad')}});
  const m=$('xmsg');if(empty){m.textContent='Beantwortet zuerst alle Aufgaben.';save();return}
- if(bad.length){m.textContent='Aufgabe '+bad.join(', ')+' stimmt noch nicht. Schaut in die Tabelle oben.';save();return}
+ if(bad.length){m.textContent='Aufgabe '+bad.join(', ')+' stimmt noch nicht. '+(curX==='metall'?'Schaut in die Tabelle oben.':'Lest oben noch einmal nach.');save();return}
  (S.prog.extra=S.prog.extra||{})[curX]=true;save();openExtra(curX)}
 
 /* ---------- Klasse und Gruppe (4 Klassen x 15 Gruppen, feste Codes) ---------- */
