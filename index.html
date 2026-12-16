@@ -1370,9 +1370,10 @@ let VQ=null;
 function vokItems(ci){const c=CAVES[ci],sts=c.st.map(byId);const terms=[];sts.forEach(s=>(s.fb||[]).forEach(f=>terms.push(f)));
  const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
  const names=terms.map(t=>t[0]);const opts=a=>shuf([a].concat(shuf(names.filter(n=>n!==a)).slice(0,3)));
- const items=shuf(terms.slice()).slice(0,10).map(t=>({k:'def',q:t[1],a:t[0],o:opts(t[0])}));
+ const items=shuf(terms.slice()).slice(0,5).map(t=>({k:'def',q:t[1],a:t[0],o:opts(t[0])}));
  const sent=((typeof VOKM!=='undefined'&&VOKM[c.id])||[]).map(m=>({k:'merk',q:m[0],a:m[1],o:shuf([m[1]].concat(m[2]))}));
- return items.concat(shuf(sent))}
+ /* Philipp 2026-12-16: am Gitter insgesamt 10 Fragen = 8 Karten + 2 Schlossfragen */
+ return shuf(items.concat(shuf(sent).slice(0,8-Math.min(5,items.length))))}
 function openVok(ci){VQ={ci,q:vokItems(ci),n:0,wrong:0};VQ.total=VQ.q.length;vokShow()}
 function vokShow(fb){const c=CAVES[VQ.ci];if(!VQ.q.length){(S.prog.vok=S.prog.vok||{})[c.id]=true;save();
   return show('<div class="sheet">'+head()+'<h2>🧠 Wiederholung geschafft!</h2><p>Ihr kennt alle Fachbegriffe und Merksätze dieser Höhle'+(VQ.wrong?' (nach '+VQ.wrong+' Wiederholungen)':' – ohne Fehler!')+'</p><div class="row"><button class="btn gold" type="button" data-vokgate>Weiter zum Gitter →</button></div></div>')}
