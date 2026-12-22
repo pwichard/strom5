@@ -1439,5 +1439,73 @@ $('ov').addEventListener('change',e=>{const t=e.target;if(t.matches&&t.matches('
 }
 
 </script>
+<!--AUSBAU-START--><script>/* AUSBAU-MODUL: Zusatzstationen (Wiederholung/Wahl), Knobelauftraege (AFB III), Brueckensaetze, Lehrkraft-Uebersicht.
+   Aendert keine Spielstaende; eigener Speicher nur unter "ausbau_<id>". */
+(function(D){
+if(window.__ausbau)return; window.__ausbau=1;
+var KEY='ausbau_'+D.id, st={};
+try{st=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+var css='.ab-btn{position:fixed;left:10px;bottom:10px;z-index:2147483000;background:#1d3557;color:#fff;border:2px solid #fff;border-radius:22px;padding:9px 14px;font:600 14px system-ui,sans-serif;box-shadow:0 2px 10px rgba(0,0,0,.35);cursor:pointer}'+
+'.ab-bg{position:fixed;inset:0;z-index:2147483001;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:12px}'+
+'.ab-box{background:#fff;color:#1c1c1e;border-radius:14px;max-width:720px;width:100%;max-height:92vh;overflow:auto;padding:16px;font:15px/1.45 system-ui,sans-serif;text-align:left;-webkit-overflow-scrolling:touch}'+
+'.ab-box h2,.ab-box h3{margin:6px 0 8px;color:#1d3557;font-family:system-ui,sans-serif;line-height:1.25}.ab-box p{margin:6px 0;color:#1c1c1e}'+
+'.ab-box button{font:600 15px system-ui,sans-serif;border:1.5px solid #1d3557;background:#eef2f8;color:#1d3557;border-radius:9px;padding:8px 12px;margin:4px 4px 4px 0;cursor:pointer;text-align:left}'+
+'.ab-box button.ok{background:#d8f3dc;border-color:#2d6a4f;color:#1b4332}.ab-box button.no{background:#ffe0e0;border-color:#a4161a;color:#6a040f}'+
+'.ab-card{border:1.5px solid #cdd5e3;border-radius:10px;padding:10px 12px;margin:8px 0}'+
+'.ab-box table{border-collapse:collapse;width:100%;font-size:13px}.ab-box td,.ab-box th{border:1px solid #bbb;padding:4px 6px;vertical-align:top;color:#1c1c1e}'+
+'.ab-br{margin:8px 0;padding:8px 12px;border-left:5px solid #e09f3e;background:#fff8e6;color:#3d2c00;border-radius:6px;font:italic 15px/1.4 system-ui,sans-serif;text-align:left}';
+var bg=null;
+function close(){if(bg){bg.remove();bg=null}}
+function open(render){close();bg=el('div','ab-bg');var box=el('div','ab-box');bg.appendChild(box);
+  bg.addEventListener('click',function(e){if(e.target===bg)close()});
+  ['click','keydown','keyup','touchstart','pointerdown'].forEach(function(n){box.addEventListener(n,function(e){e.stopPropagation()})});
+  render(box);document.body.appendChild(bg)}
+function btn(t,f){var b=el('button',null,t);b.type='button';b.onclick=f;return b}
+function nav(box,back){box.appendChild(btn(back?'← Zurück':'✕ Schließen',back||close))}
+function menu(){open(function(box){
+  nav(box);box.appendChild(el('h2',null,'⭐ Extra'));
+  [['W','🔁 Wiederholung (das kennt ihr schon)'],['Z','🚀 Wahlstation (für schnelle Gruppen)']].forEach(function(g){
+    var l=(D.extra||[]).filter(function(x){return x.typ===g[0]});if(!l.length)return;box.appendChild(el('h3',null,g[1]));
+    l.forEach(function(x){var i=D.extra.indexOf(x);var d=(st['s'+i]||{}),n=Object.keys(d).length;
+      var b=btn(x.titel+(n>=x.fragen.length?'  ✓':n?'  ('+n+'/'+x.fragen.length+')':''),function(){station(i)});b.style.display='block';box.appendChild(b)})});
+  if((D.auftraege||[]).length){box.appendChild(el('h3',null,'🧠 Knobelaufträge (begründen und beurteilen)'));
+    var b=btn('Aufträge ansehen ('+D.auftraege.length+')',auftraege);box.appendChild(b)}
+  box.appendChild(el('h3',null,'Für die Lehrkraft'));box.appendChild(btn('Kompetenzen, Inhaltsfelder und Anforderungsbereiche',lehrkraft));
+})}
+function station(i){var x=D.extra[i],k='s'+i;st[k]=st[k]||{};open(function(box){
+  nav(box,menu);box.appendChild(el('h2',null,x.titel));
+  x.info.forEach(function(t){box.appendChild(el('p',null,t))});
+  x.fragen.forEach(function(f,q){var c=el('div','ab-card');c.appendChild(el('p',null,(q+1)+'. '+f.q));
+    var fb=el('p');var bs=[];
+    var n=f.a.length,rot=(q+i+1)%n,ord=f.a.map(function(_,j){return (j+rot)%n});
+    ord.forEach(function(j){var b=btn(f.a[j],function(){
+      bs.forEach(function(o){o.className=''});
+      if(j===0){b.className='ok';fb.textContent='Richtig. '+f.e;st[k][q]=1;save()}
+      else{b.className='no';fb.textContent=(D.sie?'Noch nicht. Überlegen Sie noch einmal.':'Noch nicht. Überlegt noch einmal und probiert es erneut.')}});
+      b.style.display='block';b.style.width='100%';bs.push(b);c.appendChild(b)});
+    c.appendChild(fb);box.appendChild(c)});
+  if(x.auftrag){var c=el('div','ab-card');c.appendChild(el('h3',null,D.sie?'✍️ Zum Notieren':'✍️ Ins Heft'));c.appendChild(el('p',null,x.auftrag));box.appendChild(c)}
+})}
+function auftraege(){open(function(box){nav(box,menu);box.appendChild(el('h2',null,'🧠 Knobelaufträge'));
+  box.appendChild(el('p',null,D.sie?'Bearbeiten Sie die Aufträge nach der passenden Station und begründen Sie Ihre Antwort.':'Bearbeitet den Auftrag im Heft, sobald ihr die passende Station geschafft habt. Schreibt eure Begründung mit „weil“.'));
+  D.auftraege.forEach(function(a){var c=el('div','ab-card');c.appendChild(el('h3',null,a.wo));c.appendChild(el('p',null,a.t));box.appendChild(c)})})}
+function lehrkraft(){open(function(box){nav(box,menu);box.appendChild(el('h2',null,'Übersicht für die Lehrkraft'));
+  (D.lehr.text||[]).forEach(function(t){box.appendChild(el('p',null,t))});
+  var t=el('table');D.lehr.tabelle.forEach(function(r,i){var tr=el('tr');r.forEach(function(c){tr.appendChild(el(i?'td':'th',null,c))});t.appendChild(tr)});box.appendChild(t)})}
+function bridges(){var hs=null;(D.bruecken||[]).forEach(function(b,i){
+  if(document.querySelector('[data-abbr="'+i+'"]'))return;
+  hs=hs||document.querySelectorAll('h1,h2,h3,h4');
+  for(var j=0;j<hs.length;j++){var h=hs[j];if(h.closest('.ab-bg')||!h.offsetParent&&!h.getClientRects().length)continue;
+    if(h.textContent.indexOf(b.m)>=0){var d=el('div','ab-br',b.t);d.setAttribute('data-abbr',i);h.parentNode.insertBefore(d,h.nextSibling);break}}})}
+function init(){if(!document.body)return;
+  if(!document.getElementById('ab-css')){var s=el('style');s.id='ab-css';s.textContent=css;(document.head||document.body).appendChild(s)}
+  if(!document.getElementById('ab-btn')){var b=btn('⭐ Extra',menu);b.id='ab-btn';b.className='ab-btn';document.body.appendChild(b)}
+  bridges()}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+setInterval(init,700);
+})({"lehr": {"text": ["KLP Physik NRW, Erprobungsstufe, Inhaltsfeld Elektrischer Strom und Magnetismus. Kompetenzen: UF, E (Experiment), K (Protokoll, Schaltplan, Diskussion), B (Sicherheit, Strom sparen).", "Anforderungsbereiche der Aufgaben: I ca. 55 %, II ca. 40 %, III ca. 5 %. Die Knobelaufträge ergänzen AFB III."], "tabelle": [["Station", "Min.", "Kompetenzzuwachs", "Inhaltsbereich"], ["1 Licht aus dem Rucksack", "40", "Die SuS können durch Probieren die Bedingungen für einen geschlossenen Stromkreis ermitteln und mit Fachbegriffen beschreiben (E2, UF1).", "IF Elektrischer Strom und Magnetismus – Stromkreise: elektrische Quelle, Verbraucher, Leitungen"], ["2 Notlicht aus dem Rucksack", "45", "Die SuS können ein Lämpchen korrekt anschließen und einen Stromkreis als Schaltplan mit Schaltzeichen darstellen (E4, K1).", "Stromkreise und Schaltungen – Schaltzeichen, Kurzschluss"], ["3 Leiter oder Nichtleiter?", "40", "Die SuS können Stoffe mit einer Prüfstrecke als Leiter oder Nichtleiter einordnen und das mit dem Elektronen-Atomrumpf-Modell erklären (E4, E6).", "Stromkreise – Leiter, Nichtleiter, Modell"], ["4 Ein Schalter muss her", "40", "Die SuS können UND- und ODER-Schaltungen aufbauen und Alltagsbeispielen zuordnen (E4, UF3).", "Stromkreise und Schaltungen – Schalter, Reihe/parallel"], ["5 Licht für das ganze Team", "35", "Die SuS können Reihen- und Parallelschaltung vergleichen und begründen, warum im Haushalt parallel geschaltet wird (UF2, K4).", "verzweigte Stromkreise"], ["6 Zu heiß, zu viel!", "40", "Die SuS können Nennspannung und Quellspannung vergleichen, die Wärmewirkung beschreiben und Stromsparen beurteilen (UF1, B3).", "Wirkungen des Stroms – Wärmewirkung, Gefahren, Energieentwertung"], ["7 Der Sicherungskasten (s9)", "30", "Die SuS können die gefahrlose Nutzbarkeit von Geräten mit dem Geräte-Check beurteilen und die Funktion von Sicherung und Schutzleiter erklären (B1, UF1).", "Gefahren durch Elektrizität – Sicherungen, Schutzleiter, Isolierung"], ["8 Welcher Gang führt hinaus?", "50", "Die SuS können magnetische Stoffe identifizieren, einen Kompass bauen und die Magnetisierung mit Elementarmagneten erklären (E4, E6).", "Magnetismus – Pole, Felder, Elementarmagnete, Erdmagnetfeld"], ["9 Der Schlüssel in der Felsspalte", "35", "Die SuS können einen Elektromagneten bauen und angeben, wovon seine Stärke abhängt (E5, UF1).", "magnetische Wirkung des Stroms – Elektromagnet"]]}, "auftraege": [{"wo": "Lager (Reihen- und Parallelschaltung)", "t": "Frau Funke will am Lager 3 Lampen an eine Flachbatterie hängen. Beurteilt, ob Reihen- oder Parallelschaltung besser ist. Denkt an Helligkeit, Ausfall einer Lampe und Batteriedauer."}, {"wo": "Leiter und Nichtleiter", "t": "Lisa sagt: „Wasser leitet nicht, das Lämpchen bleibt ja dunkel.“ Nehmt Stellung und schlagt einen Versuch vor, mit dem man schwache Leitung trotzdem nachweisen kann."}, {"wo": "Elektromagnet", "t": "Plant ein faires Experiment: Hängt die Stärke des Elektromagneten von der Zahl der Windungen ab? Was haltet ihr gleich, was verändert ihr?"}, {"wo": "Sicherungskasten", "t": "Begründet, warum man eine Sicherung niemals mit Alufolie überbrücken darf."}, {"wo": "Am Ausgang", "t": "Erklärt Frau Funke in drei Sätzen, was ihr gebraucht habt, um aus der Höhle zu kommen: Stromkreis, Leiter, Elektromagnet."}], "bruecken": [{"m": "Zu heiß, zu viel", "t": "Die Lampen leuchten. Bevor ihr weitergeht, prüft, was Strom warm macht und wann es gefährlich wird."}, {"m": "Sicherungskasten", "t": "Weiter geht es nur, wenn die alte Notbeleuchtung wieder läuft. Erst müsst ihr prüfen, welche Geräte gefahrlos sind."}, {"m": "Welcher Gang", "t": "Die Lampen reichen bis zur Gabelung. Ab hier hilft kein Licht mehr, sondern nur noch die Richtung."}], "extra": [{"typ": "Z", "titel": "Elektromagnet verstärken", "info": ["Ein Elektromagnet ist eine Spule mit Eisenkern. Nur an die Batterie (höchstens 9 V) anschließen und nur kurz einschalten, weil die Spule warm wird."], "fragen": [{"q": "Was macht den Elektromagneten stärker?", "a": ["Mehr Windungen", "Ein Holzstab als Kern", "Längere Zuleitungen"], "e": "Mehr Windungen verstärken das Magnetfeld. Holz verstärkt es nicht."}, {"q": "Was passiert beim Öffnen des Schalters?", "a": ["Die Büroklammern fallen fast alle ab", "Die Spule bleibt für immer magnetisch", "Die Pole tauschen"], "e": "Ohne Strom verschwindet das Magnetfeld bis auf einen kleinen Rest im Eisen."}, {"q": "Warum nie an die Steckdose?", "a": ["Lebensgefahr durch 230 V", "Die Spule wird zu schwach", "Dann gibt es keine Pole"], "e": "Experimente immer nur mit Batterie oder Netzgerät."}], "auftrag": "Baut zwei Spulen mit 10 und 30 Windungen. Wie viele Büroklammern halten sie? Notiert die Ergebnisse in einer Tabelle."}], "id": "strom"});
+</script><!--AUSBAU-END-->
 </body>
 </html>
